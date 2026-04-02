@@ -5,7 +5,7 @@ import { Button } from 'react-native-paper';
 import { useAuthStore } from '@/stores/authStore';
 import { useGroupStore } from '@/stores/groupStore';
 import { signOut } from '@/services/firebase/auth';
-import { colors, spacing } from '@/theme';
+import { colors, spacing } from '@/styles';
 
 export default function ProfileScreen() {
   const { user, reset: resetAuth } = useAuthStore();
@@ -55,9 +55,7 @@ export default function ProfileScreen() {
 
         <View style={styles.infoRow}>
           <Text style={styles.infoLabel}>Plan</Text>
-          <Text style={styles.infoValue}>
-            {user?.isPremium ? 'Premium' : 'Free'}
-          </Text>
+          <Text style={styles.infoValue}>{user?.isPremium ? 'Premium' : 'Free'}</Text>
         </View>
 
         <View style={styles.infoRow}>
@@ -85,42 +83,66 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   header: {
-    fontSize: 24, fontWeight: '700', color: colors.textPrimary,
-    paddingHorizontal: spacing.lg, paddingVertical: spacing.md,
+    fontSize: 24,
+    fontWeight: '700',
+    color: colors.textPrimary,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
   },
   profileCard: {
-    alignItems: 'center', backgroundColor: colors.surface,
-    marginHorizontal: spacing.lg, padding: spacing.xl,
-    borderRadius: 16, marginBottom: spacing.lg,
+    alignItems: 'center',
+    backgroundColor: colors.surface,
+    marginHorizontal: spacing.lg,
+    padding: spacing.xl,
+    borderRadius: 16,
+    marginBottom: spacing.lg,
   },
   avatar: { width: 80, height: 80, borderRadius: 40, marginBottom: spacing.md },
   avatarPlaceholder: {
-    width: 80, height: 80, borderRadius: 40,
-    backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center',
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
     marginBottom: spacing.md,
   },
   avatarText: { fontSize: 32, fontWeight: '700', color: colors.textInverse },
   name: { fontSize: 22, fontWeight: '700', color: colors.textPrimary },
   email: { fontSize: 14, color: colors.textSecondary, marginTop: 2 },
   upiRow: {
-    flexDirection: 'row', alignItems: 'center',
-    marginTop: spacing.sm, gap: spacing.sm,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: spacing.sm,
+    gap: spacing.sm,
   },
   upiLabel: {
-    fontSize: 12, fontWeight: '600', color: colors.primary,
-    backgroundColor: '#E8F5EE', paddingHorizontal: 8, paddingVertical: 2,
-    borderRadius: 4, overflow: 'hidden',
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.primary,
+    backgroundColor: '#E8F5EE',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 4,
+    overflow: 'hidden',
   },
   upiId: { fontSize: 14, color: colors.textPrimary, fontWeight: '500' },
   section: { marginHorizontal: spacing.lg, marginBottom: spacing.lg },
   sectionTitle: {
-    fontSize: 14, fontWeight: '600', color: colors.textSecondary,
-    textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: spacing.sm,
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.textSecondary,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: spacing.sm,
   },
   infoRow: {
-    flexDirection: 'row', justifyContent: 'space-between',
-    backgroundColor: colors.surface, padding: spacing.md,
-    borderRadius: 12, marginBottom: spacing.sm,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    backgroundColor: colors.surface,
+    padding: spacing.md,
+    borderRadius: 12,
+    marginBottom: spacing.sm,
   },
   infoLabel: { fontSize: 16, color: colors.textPrimary },
   infoValue: { fontSize: 16, fontWeight: '600', color: colors.textPrimary },

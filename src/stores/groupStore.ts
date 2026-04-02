@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { Group, GroupMember } from '@/types';
+import type { Group, GroupMember } from '@/types';
 import {
   createGroup as fbCreateGroup,
   subscribeToUserGroups,
@@ -30,7 +30,7 @@ interface GroupState {
     creatorUid: string,
     creatorProfile: GroupMember,
     name: string,
-    coverPhotoURL?: string | null
+    coverPhotoURL?: string | null,
   ) => Promise<string>;
 
   /** Add a member to a group */

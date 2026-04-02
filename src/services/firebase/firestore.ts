@@ -15,7 +15,16 @@ import {
   arrayRemove,
 } from 'firebase/firestore';
 import { db } from './config';
-import { User, Group, GroupMember, Expense, ExpenseItem, ActivityItem, ActivityType } from '@/types';
+import type {
+  User,
+  Group,
+  GroupMember,
+  Expense,
+  ExpenseItem,
+  ActivityItem,
+  ActivityType,
+  Settlement,
+} from '@/types';
 
 /**
  * Check if a user profile exists in Firestore
@@ -43,7 +52,7 @@ export async function createUserProfile(
     phoneHash: string;
     photoURL: string | null;
     upiId: string | null;
-  }
+  },
 ): Promise<User> {
   const now = Timestamp.now();
   const userData: Omit<User, 'uid'> = {
@@ -74,7 +83,7 @@ export async function createUserProfile(
  */
 export async function updateUserProfile(
   uid: string,
-  data: Partial<Pick<User, 'displayName' | 'photoURL' | 'upiId' | 'fcmToken'>>
+  data: Partial<Pick<User, 'displayName' | 'photoURL' | 'upiId' | 'fcmToken'>>,
 ): Promise<void> {
   const docRef = doc(db, 'users', uid);
   await updateDoc(docRef, {
@@ -92,7 +101,7 @@ export async function createGroup(
   creatorUid: string,
   creatorProfile: GroupMember,
   name: string,
-  coverPhotoURL: string | null = null
+  coverPhotoURL: string | null = null,
 ): Promise<string> {
   const groupRef = doc(collection(db, 'groups'));
   const now = Timestamp.now();
@@ -129,12 +138,12 @@ export async function createGroup(
  */
 export function subscribeToUserGroups(
   userId: string,
-  onUpdate: (groups: Group[]) => void
+  onUpdate: (groups: Group[]) => void,
 ): () => void {
   const q = query(
     collection(db, 'groups'),
     where('memberIds', 'array-contains', userId),
-    where('isArchived', '==', false)
+    where('isArchived', '==', false),
   );
 
   return onSnapshot(q, (snapshot) => {
@@ -151,7 +160,7 @@ export function subscribeToUserGroups(
  */
 export function subscribeToGroup(
   groupId: string,
-  onUpdate: (group: Group | null) => void
+  onUpdate: (group: Group | null) => void,
 ): () => void {
   const docRef = doc(db, 'groups', groupId);
 
@@ -170,7 +179,7 @@ export function subscribeToGroup(
 export async function addMemberToGroup(
   groupId: string,
   userId: string,
-  memberProfile: GroupMember
+  memberProfile: GroupMember,
 ): Promise<void> {
   const groupRef = doc(db, 'groups', groupId);
   await updateDoc(groupRef, {
@@ -190,10 +199,7 @@ export async function addMemberToGroup(
 /**
  * Remove a member from a group
  */
-export async function removeMemberFromGroup(
-  groupId: string,
-  userId: string
-): Promise<void> {
+export async function removeMemberFromGroup(groupId: string, userId: string): Promise<void> {
   const groupRef = doc(db, 'groups', groupId);
 
   // Remove from memberIds array
@@ -277,7 +283,7 @@ export async function createExpense(
     billPhotoURL: string | null;
     ocrUsed: boolean;
     createdBy: string;
-  }
+  },
 ): Promise<string> {
   const expenseRef = doc(collection(db, 'groups', groupId, 'expenses'));
   const now = Timestamp.now();
@@ -317,12 +323,9 @@ export async function createExpense(
  */
 export function subscribeToExpenses(
   groupId: string,
-  onUpdate: (expenses: Expense[]) => void
+  onUpdate: (expenses: Expense[]) => void,
 ): () => void {
-  const q = query(
-    collection(db, 'groups', groupId, 'expenses'),
-    orderBy('date', 'desc')
-  );
+  const q = query(collection(db, 'groups', groupId, 'expenses'), orderBy('date', 'desc'));
 
   return onSnapshot(q, (snapshot) => {
     const expenses = snapshot.docs.map((d) => ({
@@ -339,7 +342,7 @@ export function subscribeToExpenses(
 export async function deleteExpense(
   groupId: string,
   expenseId: string,
-  amount: number
+  amount: number,
 ): Promise<void> {
   const expenseRef = doc(db, 'groups', groupId, 'expenses', expenseId);
   await deleteDoc(expenseRef);
@@ -360,7 +363,7 @@ export async function deleteExpense(
  */
 export async function updateGroupDebts(
   groupId: string,
-  simplifiedDebts: Record<string, Record<string, number>>
+  simplifiedDebts: Record<string, Record<string, number>>,
 ): Promise<void> {
   const groupRef = doc(db, 'groups', groupId);
   await updateDoc(groupRef, {
@@ -382,7 +385,7 @@ export async function createActivityEntry(
     actorName: string;
     description: string;
     relatedId: string | null;
-  }
+  },
 ): Promise<void> {
   const activityRef = doc(collection(db, 'groups', groupId, 'activity'));
   await setDoc(activityRef, {
@@ -396,12 +399,9 @@ export async function createActivityEntry(
  */
 export function subscribeToActivity(
   groupId: string,
-  onUpdate: (items: ActivityItem[]) => void
+  onUpdate: (items: ActivityItem[]) => void,
 ): () => void {
-  const q = query(
-    collection(db, 'groups', groupId, 'activity'),
-    orderBy('createdAt', 'desc')
-  );
+  const q = query(collection(db, 'groups', groupId, 'activity'), orderBy('createdAt', 'desc'));
 
   return onSnapshot(q, (snapshot) => {
     const items = snapshot.docs.map((d) => ({
@@ -425,7 +425,7 @@ export async function createSettlement(
     amount: number;
     method: 'upi' | 'cash' | 'other';
     transactionId: string | null;
-  }
+  },
 ): Promise<string> {
   const settlementRef = doc(collection(db, 'groups', groupId, 'settlements'));
   await setDoc(settlementRef, {
@@ -443,18 +443,25 @@ export async function createSettlement(
  */
 export function subscribeToSettlements(
   groupId: string,
-  onUpdate: (settlements: Array<{ id: string; fromUid: string; toUid: string; amount: number; method: string; status: string; createdAt: Timestamp }>) => void
+  onUpdate: (
+    settlements: Array<{
+      id: string;
+      fromUid: string;
+      toUid: string;
+      amount: number;
+      method: string;
+      status: string;
+      createdAt: Timestamp;
+    }>,
+  ) => void,
 ): () => void {
-  const q = query(
-    collection(db, 'groups', groupId, 'settlements'),
-    orderBy('createdAt', 'desc')
-  );
+  const q = query(collection(db, 'groups', groupId, 'settlements'), orderBy('createdAt', 'desc'));
 
   return onSnapshot(q, (snapshot) => {
     const settlements = snapshot.docs.map((d) => ({
       id: d.id,
       ...d.data(),
-    })) as any[];
+    })) as Settlement[];
     onUpdate(settlements);
   });
 }

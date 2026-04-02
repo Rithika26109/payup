@@ -1,12 +1,10 @@
+import type { User as FirebaseUser, ApplicationVerifier, ConfirmationResult } from 'firebase/auth';
 import {
   signInWithCredential,
   GoogleAuthProvider,
   PhoneAuthProvider,
   signOut as firebaseSignOut,
   onAuthStateChanged as firebaseOnAuthStateChanged,
-  User as FirebaseUser,
-  ApplicationVerifier,
-  ConfirmationResult,
 } from 'firebase/auth';
 import { auth } from './config';
 import * as SecureStore from 'expo-secure-store';
@@ -35,7 +33,7 @@ export async function signInWithGoogle(idToken: string): Promise<FirebaseUser> {
  */
 export async function sendOtp(
   phoneNumber: string,
-  appVerifier: ApplicationVerifier
+  appVerifier: ApplicationVerifier,
 ): Promise<ConfirmationResult> {
   const provider = new PhoneAuthProvider(auth);
   const verificationId = await provider.verifyPhoneNumber(phoneNumber, appVerifier);
@@ -59,10 +57,7 @@ export async function sendOtp(
 /**
  * Verify OTP code against a verificationId
  */
-export async function verifyOtp(
-  verificationId: string,
-  code: string
-): Promise<FirebaseUser> {
+export async function verifyOtp(verificationId: string, code: string): Promise<FirebaseUser> {
   const credential = PhoneAuthProvider.credential(verificationId, code);
   const result = await signInWithCredential(auth, credential);
 
@@ -84,9 +79,7 @@ export async function signOut(): Promise<void> {
 /**
  * Subscribe to auth state changes
  */
-export function onAuthStateChanged(
-  callback: (user: FirebaseUser | null) => void
-): () => void {
+export function onAuthStateChanged(callback: (user: FirebaseUser | null) => void): () => void {
   return firebaseOnAuthStateChanged(auth, callback);
 }
 

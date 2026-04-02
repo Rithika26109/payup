@@ -1,20 +1,13 @@
 import React, { useState, useCallback } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, TextInput, IconButton } from 'react-native-paper';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { colors, spacing } from '@/theme';
-import { GroupStackParamList } from '@/navigation/types';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { colors, spacing } from '@/styles';
+import type { GroupStackParamList } from '@/navigation/types';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useGroupStore } from '@/stores/groupStore';
-import { ExpenseItem } from '@/types';
+import type { ExpenseItem } from '@/types';
 import { formatCurrency } from '@/utils/shareUtils';
 
 type Props = NativeStackScreenProps<GroupStackParamList, 'AddItems'>;
@@ -51,14 +44,9 @@ export default function AddItemsScreen({ navigation, route }: Props) {
     return sum + (isNaN(price) ? 0 : price);
   }, 0);
 
-  const updateItem = useCallback(
-    (id: string, field: 'name' | 'priceText', value: string) => {
-      setItems((prev) =>
-        prev.map((item) => (item.id === id ? { ...item, [field]: value } : item))
-      );
-    },
-    []
-  );
+  const updateItem = useCallback((id: string, field: 'name' | 'priceText', value: string) => {
+    setItems((prev) => prev.map((item) => (item.id === id ? { ...item, [field]: value } : item)));
+  }, []);
 
   const addItem = useCallback(() => {
     setItems((prev) => [...prev, { id: makeId(), name: '', priceText: '' }]);
@@ -99,7 +87,7 @@ export default function AddItemsScreen({ navigation, route }: Props) {
   };
 
   const validItemCount = items.filter(
-    (item) => item.name.trim().length > 0 && parseFloat(item.priceText) > 0
+    (item) => item.name.trim().length > 0 && parseFloat(item.priceText) > 0,
   ).length;
 
   return (

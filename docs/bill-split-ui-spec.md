@@ -377,8 +377,8 @@ All icons: 1.5dp stroke, rounded caps and joins.
 
 ### Styling
 - Use `StyleSheet.create()` for all styles (not inline objects)
-- Colors from `src/theme/colors.ts`, typography from `src/theme/typography.ts`
-- Spacing from `src/theme/spacing.ts`
+- Colors from `src/styles/colors.ts`, typography from `src/styles/typography.ts`
+- Spacing from `src/styles/spacing.ts`
 - Use `react-native-safe-area-context` for safe area insets
 - Use `@expo/vector-icons` (MaterialCommunityIcons / Ionicons) for icons
 

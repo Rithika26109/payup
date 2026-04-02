@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { Settlement } from '@/types';
+import type { Settlement } from '@/types';
 import {
   createSettlement as fbCreateSettlement,
   subscribeToSettlements,
@@ -27,7 +27,7 @@ interface SettlementState {
       amount: number;
       method: 'upi' | 'cash' | 'other';
       transactionId: string | null;
-    }
+    },
   ) => Promise<string | null>;
 }
 
@@ -42,7 +42,7 @@ export const useSettlementStore = create<SettlementState>((set) => ({
   subscribeToSettlements: (groupId) => {
     set({ isLoading: true });
     return subscribeToSettlements(groupId, (settlements) => {
-      set({ settlements: settlements as any, isLoading: false });
+      set({ settlements: settlements as Settlement[], isLoading: false });
     });
   },
 

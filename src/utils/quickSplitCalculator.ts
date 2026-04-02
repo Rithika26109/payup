@@ -22,10 +22,7 @@ export interface QuickSplitResult {
  * Split a total amount equally among members.
  * Remainder paisa go to the first member.
  */
-export function splitEqual(
-  total: number,
-  members: QuickMember[]
-): QuickSplitResult[] {
+export function splitEqual(total: number, members: QuickMember[]): QuickSplitResult[] {
   if (members.length === 0 || total <= 0) return [];
 
   const totalPaisa = Math.round(total * 100);
@@ -47,7 +44,7 @@ export function splitEqual(
 export function splitByPercentage(
   total: number,
   members: QuickMember[],
-  percentages: Record<string, number>
+  percentages: Record<string, number>,
 ): QuickSplitResult[] {
   if (members.length === 0 || total <= 0) return [];
 
@@ -70,7 +67,7 @@ export function splitByPercentage(
   // Distribute remainder to first member
   const remainder = totalPaisa - allocatedPaisa;
   if (remainder > 0 && results.length > 0) {
-    results[0].amount = Math.round((results[0].amount * 100 + remainder)) / 100;
+    results[0].amount = Math.round(results[0].amount * 100 + remainder) / 100;
   }
 
   return results;
@@ -83,7 +80,7 @@ export function splitByPercentage(
 export function splitByCustom(
   total: number,
   members: QuickMember[],
-  amounts: Record<string, number>
+  amounts: Record<string, number>,
 ): QuickSplitResult[] {
   if (members.length === 0 || total <= 0) return [];
 
@@ -102,7 +99,7 @@ export function splitByCustom(
 export function splitByShares(
   total: number,
   members: QuickMember[],
-  shares: Record<string, number>
+  shares: Record<string, number>,
 ): QuickSplitResult[] {
   if (members.length === 0 || total <= 0) return [];
 
@@ -128,7 +125,7 @@ export function splitByShares(
   // Distribute remainder to first member
   const remainder = totalPaisa - allocatedPaisa;
   if (remainder > 0 && results.length > 0) {
-    results[0].amount = Math.round((results[0].amount * 100 + remainder)) / 100;
+    results[0].amount = Math.round(results[0].amount * 100 + remainder) / 100;
   }
 
   return results;
@@ -138,9 +135,7 @@ export function splitByShares(
  * Get the sum of custom amounts entered so far.
  */
 export function getCustomTotal(amounts: Record<string, number>): number {
-  return Math.round(
-    Object.values(amounts).reduce((sum, a) => sum + (a || 0), 0) * 100
-  ) / 100;
+  return Math.round(Object.values(amounts).reduce((sum, a) => sum + (a || 0), 0) * 100) / 100;
 }
 
 /**

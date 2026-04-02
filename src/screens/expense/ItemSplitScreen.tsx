@@ -1,21 +1,14 @@
 import React, { useState, useMemo, useCallback } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Image,
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from 'react-native-paper';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { colors, spacing } from '@/theme';
-import { GroupStackParamList } from '@/navigation/types';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { colors, spacing } from '@/styles';
+import type { GroupStackParamList } from '@/navigation/types';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useGroupStore } from '@/stores/groupStore';
 import { useAuthStore } from '@/stores/authStore';
-import { ExpenseItem, SplitType } from '@/types';
+import type { ExpenseItem, SplitType } from '@/types';
 import { calculateItemSplit } from '@/utils/splitCalculator';
 import { formatCurrency } from '@/utils/shareUtils';
 
@@ -42,9 +35,7 @@ export default function ItemSplitScreen({ navigation, route }: Props) {
   const memberIds = currentGroup?.memberIds ?? [];
   const members = currentGroup?.members ?? {};
 
-  const [items, setItems] = useState<ExpenseItem[]>(
-    () => draftExpense?.items ?? []
-  );
+  const [items, setItems] = useState<ExpenseItem[]>(() => draftExpense?.items ?? []);
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   const updateItemSplit = useCallback(
@@ -72,7 +63,7 @@ export default function ItemSplitScreen({ navigation, route }: Props) {
         return updated;
       });
     },
-    [firebaseUid, memberIds]
+    [firebaseUid, memberIds],
   );
 
   const toggleMember = useCallback((itemIndex: number, memberId: string) => {
@@ -127,14 +118,9 @@ export default function ItemSplitScreen({ navigation, route }: Props) {
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
-      <ScrollView
-        style={styles.flex}
-        contentContainerStyle={styles.scrollContent}
-      >
+      <ScrollView style={styles.flex} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.heading}>Split Items</Text>
-        <Text style={styles.subheading}>
-          Choose how each item should be split among the group.
-        </Text>
+        <Text style={styles.subheading}>Choose how each item should be split among the group.</Text>
 
         {items.map((item, index) => (
           <View key={index} style={styles.itemCard}>
@@ -166,9 +152,7 @@ export default function ItemSplitScreen({ navigation, route }: Props) {
                     <Text
                       style={[
                         styles.pillText,
-                        isActive
-                          ? { color: colors.textInverse }
-                          : { color: pill.color },
+                        isActive ? { color: colors.textInverse } : { color: pill.color },
                       ]}
                     >
                       {pill.label}
@@ -194,17 +178,9 @@ export default function ItemSplitScreen({ navigation, route }: Props) {
                         onPress={() => toggleMember(index, uid)}
                         activeOpacity={0.7}
                       >
-                        <View
-                          style={[
-                            styles.avatar,
-                            isSelected && styles.avatarSelected,
-                          ]}
-                        >
+                        <View style={[styles.avatar, isSelected && styles.avatarSelected]}>
                           {member.photoURL ? (
-                            <Image
-                              source={{ uri: member.photoURL }}
-                              style={styles.avatarImage}
-                            />
+                            <Image source={{ uri: member.photoURL }} style={styles.avatarImage} />
                           ) : (
                             <Text style={styles.avatarInitials}>
                               {getInitials(member.displayName)}
@@ -217,10 +193,7 @@ export default function ItemSplitScreen({ navigation, route }: Props) {
                           )}
                         </View>
                         <Text
-                          style={[
-                            styles.avatarName,
-                            isSelected && styles.avatarNameSelected,
-                          ]}
+                          style={[styles.avatarName, isSelected && styles.avatarNameSelected]}
                           numberOfLines={1}
                         >
                           {member.displayName.split(' ')[0]}
@@ -252,9 +225,7 @@ export default function ItemSplitScreen({ navigation, route }: Props) {
             return (
               <View key={uid} style={styles.summaryItem}>
                 <View style={styles.summaryAvatar}>
-                  <Text style={styles.summaryAvatarText}>
-                    {getInitials(member.displayName)}
-                  </Text>
+                  <Text style={styles.summaryAvatarText}>{getInitials(member.displayName)}</Text>
                 </View>
                 <Text style={styles.summaryName} numberOfLines={1}>
                   {member.displayName.split(' ')[0]}

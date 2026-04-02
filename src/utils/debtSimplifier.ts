@@ -72,7 +72,7 @@ export function simplifyDebts(balances: Map<string, number>): Transaction[] {
  */
 export function computeGroupDebts(
   expenseSplits: Array<Map<string, number>>,
-  settlements: Array<{ fromUid: string; toUid: string; amount: number }>
+  settlements: Array<{ fromUid: string; toUid: string; amount: number }>,
 ): Record<string, Record<string, number>> {
   // Aggregate all balances
   const netBalances = new Map<string, number>();
@@ -87,12 +87,9 @@ export function computeGroupDebts(
   for (const settlement of settlements) {
     netBalances.set(
       settlement.fromUid,
-      (netBalances.get(settlement.fromUid) || 0) - settlement.amount
+      (netBalances.get(settlement.fromUid) || 0) - settlement.amount,
     );
-    netBalances.set(
-      settlement.toUid,
-      (netBalances.get(settlement.toUid) || 0) + settlement.amount
-    );
+    netBalances.set(settlement.toUid, (netBalances.get(settlement.toUid) || 0) + settlement.amount);
   }
 
   // Simplify

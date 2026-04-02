@@ -2,11 +2,11 @@ import React, { useState, useMemo, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, Chip } from 'react-native-paper';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { colors, spacing } from '@/theme';
-import { GroupStackParamList } from '@/navigation/types';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { colors, spacing } from '@/styles';
+import type { GroupStackParamList } from '@/navigation/types';
 import { useExpenseStore } from '@/stores/expenseStore';
-import { ExpenseItem, GstRate } from '@/types';
+import type { ExpenseItem, GstRate } from '@/types';
 import { calculateGst, itemTotalWithGst, grandTotal } from '@/utils/gstCalculator';
 import { formatCurrency } from '@/utils/shareUtils';
 
@@ -18,9 +18,7 @@ export default function GstScreen({ navigation, route }: Props) {
   const { groupId } = route.params;
   const { draftExpense, setDraft } = useExpenseStore();
 
-  const [items, setItems] = useState<ExpenseItem[]>(
-    () => draftExpense?.items ?? []
-  );
+  const [items, setItems] = useState<ExpenseItem[]>(() => draftExpense?.items ?? []);
 
   const total = useMemo(() => grandTotal(items), [items]);
 
@@ -41,7 +39,7 @@ export default function GstScreen({ navigation, route }: Props) {
         ...item,
         gstRate: rate,
         gstAmount: calculateGst(item.price, rate),
-      }))
+      })),
     );
   }, []);
 
@@ -53,10 +51,7 @@ export default function GstScreen({ navigation, route }: Props) {
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
-      <ScrollView
-        style={styles.flex}
-        contentContainerStyle={styles.scrollContent}
-      >
+      <ScrollView style={styles.flex} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.heading}>GST Rates</Text>
         <Text style={styles.subheading}>
           Set GST slab for each item. Tax is added on top of the item price.
@@ -94,14 +89,8 @@ export default function GstScreen({ navigation, route }: Props) {
                       mode={isActive ? 'flat' : 'outlined'}
                       selected={isActive}
                       onPress={() => setGstForItem(index, rate)}
-                      style={[
-                        styles.chip,
-                        isActive && styles.chipActive,
-                      ]}
-                      textStyle={[
-                        styles.chipText,
-                        isActive && styles.chipTextActive,
-                      ]}
+                      style={[styles.chip, isActive && styles.chipActive]}
+                      textStyle={[styles.chipText, isActive && styles.chipTextActive]}
                       selectedColor={isActive ? colors.textInverse : colors.textSecondary}
                       showSelectedOverlay={false}
                     >
@@ -118,9 +107,7 @@ export default function GstScreen({ navigation, route }: Props) {
                     GST ({item.gstRate}%): +{formatCurrency(gstAmt)}
                   </Text>
                 )}
-                <Text style={styles.itemTotal}>
-                  Total: {formatCurrency(itemTotal)}
-                </Text>
+                <Text style={styles.itemTotal}>Total: {formatCurrency(itemTotal)}</Text>
               </View>
             </View>
           );
@@ -130,9 +117,7 @@ export default function GstScreen({ navigation, route }: Props) {
       <View style={styles.bottomBar}>
         <View style={styles.totalRow}>
           <Text style={styles.totalLabel}>Grand Total (incl. GST)</Text>
-          <Text style={styles.totalAmount}>
-            {formatCurrency(Math.round(total * 100) / 100)}
-          </Text>
+          <Text style={styles.totalAmount}>{formatCurrency(Math.round(total * 100) / 100)}</Text>
         </View>
         <Button
           mode="contained"

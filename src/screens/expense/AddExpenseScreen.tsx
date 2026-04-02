@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, TextInput, IconButton } from 'react-native-paper';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { colors, spacing } from '@/theme';
-import { GroupStackParamList } from '@/navigation/types';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { colors, spacing } from '@/styles';
+import type { GroupStackParamList } from '@/navigation/types';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useGroupStore } from '@/stores/groupStore';
 import { useAuthStore } from '@/stores/authStore';
@@ -94,9 +94,7 @@ export default function AddExpenseScreen({ navigation, route }: Props) {
           <Text style={styles.label}>Paid by</Text>
           <TouchableOpacity style={styles.paidByCard} activeOpacity={0.7}>
             <View style={styles.avatarPlaceholder}>
-              <Text style={styles.avatarText}>
-                {currentUserName.charAt(0).toUpperCase()}
-              </Text>
+              <Text style={styles.avatarText}>{currentUserName.charAt(0).toUpperCase()}</Text>
             </View>
             <View style={styles.paidByInfo}>
               <Text style={styles.paidByName}>{currentUserName}</Text>

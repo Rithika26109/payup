@@ -14,12 +14,12 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, TextInput } from 'react-native-paper';
 import * as ImagePicker from 'expo-image-picker';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 
-import { colors, spacing } from '@/theme';
-import { GroupStackParamList } from '@/navigation/types';
+import { colors, spacing } from '@/styles';
+import type { GroupStackParamList } from '@/navigation/types';
 import { useGroupStore } from '@/stores/groupStore';
 import { useAuthStore } from '@/stores/authStore';
 import { uploadImage } from '@/services/firebase/storage';
@@ -38,7 +38,10 @@ export default function CreateGroupScreen() {
   const pickCoverPhoto = async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== 'granted') {
-      Alert.alert('Permission needed', 'Please allow access to your photo library to select a cover photo.');
+      Alert.alert(
+        'Permission needed',
+        'Please allow access to your photo library to select a cover photo.',
+      );
       return;
     }
 
@@ -73,12 +76,7 @@ export default function CreateGroupScreen() {
         upiId: user.upiId,
       };
 
-      const groupId = await createGroup(
-        user.uid,
-        creatorProfile,
-        groupName.trim(),
-        coverPhotoURL,
-      );
+      const groupId = await createGroup(user.uid, creatorProfile, groupName.trim(), coverPhotoURL);
 
       navigation.replace('AddMembers', { groupId });
     } catch (error) {

@@ -23,7 +23,7 @@ export async function registerForPushNotifications(userId: string): Promise<stri
   const token = tokenData.data;
 
   // Store token in Firestore
-  await updateUserProfile(userId, { fcmToken: token as any });
+  await updateUserProfile(userId, { fcmToken: token });
 
   // Configure notification handler
   Notifications.setNotificationHandler({
@@ -43,7 +43,7 @@ export async function registerForPushNotifications(userId: string): Promise<stri
  * Add a listener for notification taps (for deep linking)
  */
 export function addNotificationResponseListener(
-  handler: (response: Notifications.NotificationResponse) => void
+  handler: (response: Notifications.NotificationResponse) => void,
 ): Notifications.EventSubscription {
   return Notifications.addNotificationResponseReceivedListener(handler);
 }

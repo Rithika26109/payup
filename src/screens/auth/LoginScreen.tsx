@@ -1,18 +1,11 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  KeyboardAvoidingView,
-  Platform,
-  Alert,
-} from 'react-native';
+import { View, Text, StyleSheet, KeyboardAvoidingView, Platform, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, TextInput, Divider } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { AuthStackParamList } from '@/navigation/types';
-import { colors, spacing } from '@/theme';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { AuthStackParamList } from '@/navigation/types';
+import { colors, spacing } from '@/styles';
 import { isValidPhoneNumber, normalizePhoneNumber } from '@/utils/validators';
 
 type LoginNav = NativeStackNavigationProp<AuthStackParamList, 'Login'>;
@@ -31,7 +24,7 @@ export default function LoginScreen() {
       // await signInWithGoogle(idToken);
       Alert.alert(
         'Google Sign-In',
-        'Requires a development build with native modules. Set up google-services.json and build with EAS first.'
+        'Requires a development build with native modules. Set up google-services.json and build with EAS first.',
       );
     } catch {
       Alert.alert('Error', 'Google Sign-In failed. Please try again.');

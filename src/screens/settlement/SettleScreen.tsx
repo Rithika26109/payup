@@ -2,14 +2,15 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, TextInput } from 'react-native-paper';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { GroupStackParamList } from '@/navigation/types';
+import type { RouteProp } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { GroupStackParamList } from '@/navigation/types';
 import { useGroupStore } from '@/stores/groupStore';
 import { useAuthStore } from '@/stores/authStore';
 import { useSettlementStore } from '@/stores/settlementStore';
 import { openUpiPayment } from '@/services/upi/deeplink';
-import { colors, spacing } from '@/theme';
+import { colors, spacing } from '@/styles';
 import { formatCurrency } from '@/utils/shareUtils';
 
 type Nav = NativeStackNavigationProp<GroupStackParamList, 'Settle'>;
@@ -168,18 +169,25 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xl,
   },
   payeeAvatar: {
-    width: 64, height: 64, borderRadius: 32,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
     backgroundColor: colors.primary,
-    alignItems: 'center', justifyContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
     marginBottom: spacing.sm,
   },
   payeeAvatarText: { fontSize: 28, fontWeight: '700', color: colors.textInverse },
   payeeName: { fontSize: 20, fontWeight: '600', color: colors.textPrimary },
   payeeUpi: { fontSize: 14, color: colors.textSecondary, marginTop: 4 },
   label: {
-    fontSize: 14, fontWeight: '600', color: colors.textSecondary,
-    textTransform: 'uppercase', letterSpacing: 0.5,
-    marginBottom: spacing.xs, marginTop: spacing.md,
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.textSecondary,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: spacing.xs,
+    marginTop: spacing.md,
   },
   amountInput: { backgroundColor: colors.surface, marginBottom: spacing.sm, fontSize: 24 },
   input: { backgroundColor: colors.surface, marginBottom: spacing.md },

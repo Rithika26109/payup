@@ -83,7 +83,7 @@
   - `src/navigation/MainTabs.tsx` — Home, Activity, Profile (bottom tabs)
   - `src/navigation/GroupStack.tsx` — GroupDashboard → AddExpense → etc.
 - [ ] Create placeholder screens (just screen name + back button)
-- [ ] Create theme files: `src/theme/colors.ts`, `typography.ts`, `spacing.ts`
+- [ ] Create styles files: `src/styles/colors.ts`, `typography.ts`, `spacing.ts`, `global.css`
 - [ ] Initialize Firebase in `src/services/firebase/config.ts`
 - [ ] Create empty Zustand store skeletons (typed interfaces, no logic yet)
 - [ ] Verify: app runs on Android emulator with navigation working

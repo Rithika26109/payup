@@ -2,12 +2,13 @@ import React from 'react';
 import { View, Text, StyleSheet, FlatList, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from 'react-native-paper';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { GroupStackParamList } from '@/navigation/types';
+import type { RouteProp } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { GroupStackParamList } from '@/navigation/types';
 import { useGroupStore } from '@/stores/groupStore';
 import { useAuthStore } from '@/stores/authStore';
-import { colors, spacing } from '@/theme';
+import { colors, spacing } from '@/styles';
 import { formatCurrency } from '@/utils/shareUtils';
 import { shareSettlementSummary } from '@/utils/shareUtils';
 
@@ -125,7 +126,12 @@ export default function BalancesScreen() {
 
       {debts.length > 0 && (
         <View style={styles.footer}>
-          <Button mode="outlined" icon="share-variant" onPress={handleShare} textColor={colors.primary}>
+          <Button
+            mode="outlined"
+            icon="share-variant"
+            onPress={handleShare}
+            textColor={colors.primary}
+          >
             Share on WhatsApp
           </Button>
         </View>
@@ -146,9 +152,12 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   debtAvatar: {
-    width: 44, height: 44, borderRadius: 22,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: colors.primary,
-    alignItems: 'center', justifyContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
     marginRight: spacing.md,
   },
   debtAvatarText: { fontSize: 18, fontWeight: '600', color: colors.textInverse },

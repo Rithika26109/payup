@@ -1,10 +1,11 @@
 import React, { useState, useRef } from 'react';
 import { View, Text, StyleSheet, Pressable, Image, Alert } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { GroupStackParamList } from '@/navigation/types';
-import { colors, spacing } from '@/theme';
+import type { RouteProp } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { GroupStackParamList } from '@/navigation/types';
+import { colors, spacing } from '@/styles';
 import { Button } from 'react-native-paper';
 
 type Nav = NativeStackNavigationProp<GroupStackParamList, 'Camera'>;
@@ -49,7 +50,12 @@ export default function CameraScreen() {
       <View style={styles.container}>
         <Image source={{ uri: photo }} style={styles.preview} />
         <View style={styles.previewActions}>
-          <Button mode="outlined" onPress={() => setPhoto(null)} textColor={colors.textInverse} style={styles.retakeButton}>
+          <Button
+            mode="outlined"
+            onPress={() => setPhoto(null)}
+            textColor={colors.textInverse}
+            style={styles.retakeButton}
+          >
             Retake
           </Button>
           <Button
@@ -92,31 +98,56 @@ const styles = StyleSheet.create({
   camera: { flex: 1 },
   overlay: { flex: 1, justifyContent: 'space-between', padding: spacing.lg, paddingTop: 60 },
   backButton: {
-    width: 40, height: 40, borderRadius: 20,
-    backgroundColor: 'rgba(0,0,0,0.5)', alignItems: 'center', justifyContent: 'center',
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   backText: { fontSize: 20, color: '#fff', fontWeight: '600' },
   guide: {
-    borderWidth: 2, borderColor: 'rgba(255,255,255,0.4)', borderRadius: 12,
-    height: 300, alignItems: 'center', justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: 'rgba(255,255,255,0.4)',
+    borderRadius: 12,
+    height: 300,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   guideText: { color: 'rgba(255,255,255,0.7)', fontSize: 16 },
   captureButton: {
-    width: 72, height: 72, borderRadius: 36,
-    borderWidth: 4, borderColor: '#fff',
-    alignSelf: 'center', alignItems: 'center', justifyContent: 'center',
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    borderWidth: 4,
+    borderColor: '#fff',
+    alignSelf: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   captureInner: { width: 56, height: 56, borderRadius: 28, backgroundColor: '#fff' },
   preview: { flex: 1, resizeMode: 'contain' },
   previewActions: {
-    flexDirection: 'row', gap: spacing.md,
-    padding: spacing.lg, paddingBottom: spacing.xxl, backgroundColor: '#000',
+    flexDirection: 'row',
+    gap: spacing.md,
+    padding: spacing.lg,
+    paddingBottom: spacing.xxl,
+    backgroundColor: '#000',
   },
   retakeButton: { flex: 1, borderColor: 'rgba(255,255,255,0.5)', borderRadius: 12 },
   useButton: { flex: 1, borderRadius: 12 },
   permissionContainer: {
-    flex: 1, alignItems: 'center', justifyContent: 'center',
-    backgroundColor: colors.background, gap: spacing.md, padding: spacing.lg,
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.background,
+    gap: spacing.md,
+    padding: spacing.lg,
   },
-  permissionText: { fontSize: 16, color: colors.textSecondary, textAlign: 'center', marginBottom: spacing.md },
+  permissionText: {
+    fontSize: 16,
+    color: colors.textSecondary,
+    textAlign: 'center',
+    marginBottom: spacing.md,
+  },
 });

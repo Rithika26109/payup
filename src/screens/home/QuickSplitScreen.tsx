@@ -13,12 +13,10 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, borderRadius } from '@/theme';
+import { colors, spacing, borderRadius } from '@/styles';
 import { formatCurrency } from '@/utils/shareUtils';
+import type { QuickSplitMode, QuickMember, QuickSplitResult } from '@/utils/quickSplitCalculator';
 import {
-  QuickSplitMode,
-  QuickMember,
-  QuickSplitResult,
   splitEqual,
   splitByPercentage,
   splitByCustom,
@@ -81,19 +79,36 @@ export default function QuickSplitScreen() {
 
   const removeMember = useCallback((id: string) => {
     setMembers((prev) => prev.filter((m) => m.id !== id));
-    setPctInputs((prev) => { const n = { ...prev }; delete n[id]; return n; });
-    setCustomInputs((prev) => { const n = { ...prev }; delete n[id]; return n; });
-    setShares((prev) => { const n = { ...prev }; delete n[id]; return n; });
+    setPctInputs((prev) => {
+      const n = { ...prev };
+      delete n[id];
+      return n;
+    });
+    setCustomInputs((prev) => {
+      const n = { ...prev };
+      delete n[id];
+      return n;
+    });
+    setShares((prev) => {
+      const n = { ...prev };
+      delete n[id];
+      return n;
+    });
   }, []);
 
   const results: QuickSplitResult[] = useMemo(() => {
     if (members.length === 0 || total <= 0) return [];
     switch (splitMode) {
-      case 'equal': return splitEqual(total, members);
-      case 'percentage': return splitByPercentage(total, members, percentages);
-      case 'custom': return splitByCustom(total, members, customAmounts);
-      case 'shares': return splitByShares(total, members, shares);
-      default: return [];
+      case 'equal':
+        return splitEqual(total, members);
+      case 'percentage':
+        return splitByPercentage(total, members, percentages);
+      case 'custom':
+        return splitByCustom(total, members, customAmounts);
+      case 'shares':
+        return splitByShares(total, members, shares);
+      default:
+        return [];
     }
   }, [total, members, splitMode, percentages, customAmounts, shares]);
 
@@ -144,7 +159,9 @@ export default function QuickSplitScreen() {
     if (members.length === 0) return;
     const eachPct = Math.floor((100 / members.length) * 100) / 100;
     const newInputs: Record<string, string> = {};
-    members.forEach((m) => { newInputs[m.id] = String(eachPct); });
+    members.forEach((m) => {
+      newInputs[m.id] = String(eachPct);
+    });
     const remainder = Math.round((100 - eachPct * members.length) * 100) / 100;
     if (members.length > 0) {
       newInputs[members[0].id] = String(Math.round((eachPct + remainder) * 100) / 100);
@@ -245,9 +262,7 @@ export default function QuickSplitScreen() {
               {members.map((m) => (
                 <View key={m.id} style={styles.chip}>
                   <View style={styles.chipAvatar}>
-                    <Text style={styles.chipAvatarText}>
-                      {m.name.charAt(0).toUpperCase()}
-                    </Text>
+                    <Text style={styles.chipAvatarText}>{m.name.charAt(0).toUpperCase()}</Text>
                   </View>
                   <Text style={styles.chipName}>{m.name}</Text>
                   <Pressable
@@ -271,10 +286,7 @@ export default function QuickSplitScreen() {
                   {SPLIT_MODES.map((mode) => (
                     <Pressable
                       key={mode.key}
-                      style={[
-                        styles.modePill,
-                        splitMode === mode.key && styles.modePillActive,
-                      ]}
+                      style={[styles.modePill, splitMode === mode.key && styles.modePillActive]}
                       onPress={() => setSplitMode(mode.key)}
                     >
                       <Text
@@ -307,12 +319,20 @@ export default function QuickSplitScreen() {
                       <Text style={styles.equalizeBtn}>Split equally</Text>
                     </Pressable>
                   </View>
-                  <Text style={[styles.modeHint, Math.abs(pctTotal - 100) > 0.01 && styles.modeHintWarn]}>
-                    Total: {pctTotal.toFixed(1)}%{Math.abs(pctTotal - 100) > 0.01 ? ' (need 100%)' : ''}
+                  <Text
+                    style={[
+                      styles.modeHint,
+                      Math.abs(pctTotal - 100) > 0.01 && styles.modeHintWarn,
+                    ]}
+                  >
+                    Total: {pctTotal.toFixed(1)}%
+                    {Math.abs(pctTotal - 100) > 0.01 ? ' (need 100%)' : ''}
                   </Text>
                   {members.map((m) => (
                     <View key={m.id} style={styles.inputRow}>
-                      <Text style={styles.inputLabel} numberOfLines={1}>{m.name}</Text>
+                      <Text style={styles.inputLabel} numberOfLines={1}>
+                        {m.name}
+                      </Text>
                       <View style={styles.inputWrap}>
                         <TextInput
                           style={styles.modeInput}
@@ -334,7 +354,12 @@ export default function QuickSplitScreen() {
               {splitMode === 'custom' && (
                 <View style={styles.section}>
                   <Text style={styles.sectionTitle}>Set Amounts</Text>
-                  <Text style={[styles.modeHint, Math.abs(customTotal - total) > 0.01 && styles.modeHintWarn]}>
+                  <Text
+                    style={[
+                      styles.modeHint,
+                      Math.abs(customTotal - total) > 0.01 && styles.modeHintWarn,
+                    ]}
+                  >
                     Allocated: {formatCurrency(customTotal)} of {formatCurrency(total)}
                     {Math.abs(customTotal - total) > 0.01
                       ? ` (${formatCurrency(Math.abs(total - customTotal))} ${customTotal < total ? 'remaining' : 'over'})`
@@ -342,7 +367,9 @@ export default function QuickSplitScreen() {
                   </Text>
                   {members.map((m) => (
                     <View key={m.id} style={styles.inputRow}>
-                      <Text style={styles.inputLabel} numberOfLines={1}>{m.name}</Text>
+                      <Text style={styles.inputLabel} numberOfLines={1}>
+                        {m.name}
+                      </Text>
                       <View style={styles.inputWrap}>
                         <Text style={styles.inputPrefix}>&#8377;</Text>
                         <TextInput
@@ -367,11 +394,15 @@ export default function QuickSplitScreen() {
                   <Text style={styles.modeHint}>Higher share = pays more. Default is 1 each.</Text>
                   {members.map((m) => (
                     <View key={m.id} style={styles.inputRow}>
-                      <Text style={styles.inputLabel} numberOfLines={1}>{m.name}</Text>
+                      <Text style={styles.inputLabel} numberOfLines={1}>
+                        {m.name}
+                      </Text>
                       <View style={styles.sharesControl}>
                         <Pressable
                           style={styles.sharesBtn}
-                          onPress={() => updateShares(m.id, String(Math.max(1, (shares[m.id] || 1) - 1)))}
+                          onPress={() =>
+                            updateShares(m.id, String(Math.max(1, (shares[m.id] || 1) - 1)))
+                          }
                         >
                           <Ionicons name="remove" size={18} color={colors.primary} />
                         </Pressable>
@@ -458,14 +489,24 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     marginBottom: spacing.xl,
   },
-  amountLabel: { fontSize: 12, fontWeight: '500', color: 'rgba(255,255,255,0.7)', marginBottom: spacing.sm },
+  amountLabel: {
+    fontSize: 12,
+    fontWeight: '500',
+    color: 'rgba(255,255,255,0.7)',
+    marginBottom: spacing.sm,
+  },
   amountRow: { flexDirection: 'row', alignItems: 'center' },
   rupee: { fontSize: 36, fontWeight: '700', color: colors.textInverse, marginRight: spacing.xs },
   amountInput: { flex: 1, fontSize: 36, fontWeight: '700', color: colors.textInverse, padding: 0 },
 
   // Section
   section: { marginBottom: spacing.xl },
-  sectionTitle: { fontSize: 16, fontWeight: '600', color: colors.textPrimary, marginBottom: spacing.sm },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: colors.textPrimary,
+    marginBottom: spacing.sm,
+  },
 
   // Add member
   addMemberRow: { flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.sm },
@@ -537,7 +578,12 @@ const styles = StyleSheet.create({
   modePillLabelActive: { color: colors.primary, fontWeight: '600' },
 
   // Mode inputs
-  modeHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.sm },
+  modeHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: spacing.sm,
+  },
   equalizeBtn: { fontSize: 14, color: colors.primary, fontWeight: '600' },
   modeHint: { fontSize: 13, color: colors.textSecondary, marginBottom: spacing.md },
   modeHintWarn: { color: colors.warning },
@@ -553,7 +599,13 @@ const styles = StyleSheet.create({
   },
   inputPrefix: { fontSize: 16, color: colors.textSecondary, marginRight: 2 },
   inputSuffix: { fontSize: 16, color: colors.textSecondary, marginLeft: 2 },
-  modeInput: { flex: 1, fontSize: 14, color: colors.textPrimary, paddingVertical: 10, textAlign: 'right' },
+  modeInput: {
+    flex: 1,
+    fontSize: 14,
+    color: colors.textPrimary,
+    paddingVertical: 10,
+    textAlign: 'right',
+  },
 
   // Shares
   sharesControl: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
@@ -565,7 +617,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  sharesValue: { fontSize: 20, fontWeight: '700', color: colors.primary, minWidth: 24, textAlign: 'center' },
+  sharesValue: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: colors.primary,
+    minWidth: 24,
+    textAlign: 'center',
+  },
 
   // Results
   resultsCard: {
@@ -579,7 +637,12 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 2,
   },
-  resultsTitle: { fontSize: 18, fontWeight: '700', color: colors.textPrimary, marginBottom: spacing.md },
+  resultsTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: colors.textPrimary,
+    marginBottom: spacing.md,
+  },
   resultRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: spacing.sm },
   resultAvatar: {
     width: 40,

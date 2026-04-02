@@ -1,10 +1,10 @@
-import { ExpenseItem, GstRate } from '@/types';
+import type { ExpenseItem, GstRate } from '@/types';
 
 /**
  * Calculate GST amount for a given price and rate
  */
 export function calculateGst(price: number, rate: GstRate): number {
-  return Math.round((price * rate) / 100 * 100) / 100;
+  return Math.round(((price * rate) / 100) * 100) / 100;
 }
 
 /**

@@ -1,4 +1,4 @@
-import { Timestamp } from 'firebase/firestore';
+import type { Timestamp } from 'firebase/firestore';
 
 export type SplitType = 'solo' | 'all' | 'custom';
 export type GstRate = 0 | 5 | 12 | 18;

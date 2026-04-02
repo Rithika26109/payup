@@ -11,17 +11,18 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, TextInput } from 'react-native-paper';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { RouteProp } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 
-import { colors, spacing } from '@/theme';
-import { GroupStackParamList } from '@/navigation/types';
+import { colors, spacing } from '@/styles';
+import type { GroupStackParamList } from '@/navigation/types';
 import { useGroupStore } from '@/stores/groupStore';
 import { useAuthStore } from '@/stores/authStore';
 import { isValidPhoneNumber, hashPhoneNumber } from '@/utils/validators';
 import { findUserByPhoneHash } from '@/services/firebase/firestore';
-import { User } from '@/types';
+import type { User } from '@/types';
 
 type NavigationProp = NativeStackNavigationProp<GroupStackParamList, 'AddMembers'>;
 type AddMembersRouteProp = RouteProp<GroupStackParamList, 'AddMembers'>;
@@ -73,7 +74,7 @@ export default function AddMembersScreen() {
       if (!result) {
         Alert.alert('Not found', 'No SplitSmart user found with this phone number.');
       } else if (result.uid === user?.uid) {
-        Alert.alert('That\'s you!', 'You are already a member of this group.');
+        Alert.alert("That's you!", 'You are already a member of this group.');
       } else if (addedMembers.some((m) => m.uid === result.uid)) {
         Alert.alert('Already added', `${result.displayName} has already been added to this group.`);
       } else {

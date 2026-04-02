@@ -4,8 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuthStore } from '@/stores/authStore';
 import { useGroupStore } from '@/stores/groupStore';
 import { subscribeToActivity } from '@/services/firebase/firestore';
-import { ActivityItem } from '@/types';
-import { colors, spacing } from '@/theme';
+import type { ActivityItem } from '@/types';
+import { colors, spacing } from '@/styles';
 
 const ACTIVITY_ICONS: Record<string, string> = {
   expense_added: '🧾',
@@ -43,7 +43,7 @@ export default function ActivityFeedScreen() {
     return () => unsubscribes.forEach((u) => u());
   }, [groups]);
 
-  const getTimeAgo = (timestamp: any): string => {
+  const getTimeAgo = (timestamp: { seconds: number } | null | undefined): string => {
     if (!timestamp?.seconds) return '';
     const diff = Date.now() / 1000 - timestamp.seconds;
     if (diff < 60) return 'just now';
@@ -57,8 +57,7 @@ export default function ActivityFeedScreen() {
       <Text style={styles.icon}>{ACTIVITY_ICONS[item.type] || '📌'}</Text>
       <View style={styles.activityInfo}>
         <Text style={styles.activityText}>
-          <Text style={styles.actorName}>{item.actorName || 'Someone'}</Text>
-          {' '}{item.description}
+          <Text style={styles.actorName}>{item.actorName || 'Someone'}</Text> {item.description}
         </Text>
         <View style={styles.activityMeta}>
           <Text style={styles.groupBadge}>{item.groupName}</Text>
@@ -91,14 +90,20 @@ export default function ActivityFeedScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   header: {
-    fontSize: 24, fontWeight: '700', color: colors.textPrimary,
-    paddingHorizontal: spacing.lg, paddingVertical: spacing.md,
+    fontSize: 24,
+    fontWeight: '700',
+    color: colors.textPrimary,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
   },
   list: { paddingHorizontal: spacing.lg },
   activityRow: {
-    flexDirection: 'row', alignItems: 'flex-start',
-    backgroundColor: colors.surface, padding: spacing.md,
-    borderRadius: 12, marginBottom: spacing.sm,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    backgroundColor: colors.surface,
+    padding: spacing.md,
+    borderRadius: 12,
+    marginBottom: spacing.sm,
   },
   icon: { fontSize: 20, marginRight: spacing.md, marginTop: 2 },
   activityInfo: { flex: 1 },
@@ -106,12 +111,22 @@ const styles = StyleSheet.create({
   actorName: { fontWeight: '600' },
   activityMeta: { flexDirection: 'row', alignItems: 'center', marginTop: 4, gap: spacing.sm },
   groupBadge: {
-    fontSize: 12, fontWeight: '500', color: colors.primary,
-    backgroundColor: '#E8F5EE', paddingHorizontal: 8, paddingVertical: 2,
-    borderRadius: 4, overflow: 'hidden',
+    fontSize: 12,
+    fontWeight: '500',
+    color: colors.primary,
+    backgroundColor: '#E8F5EE',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 4,
+    overflow: 'hidden',
   },
   timeAgo: { fontSize: 12, color: colors.textTertiary },
   emptyState: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  emptyTitle: { fontSize: 20, fontWeight: '600', color: colors.textPrimary, marginBottom: spacing.sm },
+  emptyTitle: {
+    fontSize: 20,
+    fontWeight: '600',
+    color: colors.textPrimary,
+    marginBottom: spacing.sm,
+  },
   emptySubtitle: { fontSize: 16, color: colors.textSecondary },
 });

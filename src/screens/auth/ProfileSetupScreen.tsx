@@ -16,7 +16,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useAuthStore } from '@/stores/authStore';
 import { createUserProfile } from '@/services/firebase/firestore';
 import { isValidUpiId, hashPhoneNumber } from '@/utils/validators';
-import { colors, spacing } from '@/theme';
+import { colors, spacing } from '@/styles';
 
 export default function ProfileSetupScreen() {
   const { firebaseUid, setUser } = useAuthStore();
@@ -91,14 +91,9 @@ export default function ProfileSetupScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.flex}
       >
-        <ScrollView
-          contentContainerStyle={styles.content}
-          keyboardShouldPersistTaps="handled"
-        >
+        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <Text style={styles.title}>Set up your profile</Text>
-          <Text style={styles.subtitle}>
-            This helps your friends recognize you
-          </Text>
+          <Text style={styles.subtitle}>This helps your friends recognize you</Text>
 
           {/* Photo Picker */}
           <Pressable onPress={handlePickPhoto} style={styles.photoContainer}>

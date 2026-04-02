@@ -1,20 +1,14 @@
 import React, { useEffect } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  Pressable,
-  Image,
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, IconButton } from 'react-native-paper';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { GroupStackParamList } from '@/navigation/types';
+import type { RouteProp } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { GroupStackParamList } from '@/navigation/types';
 import { useAuthStore } from '@/stores/authStore';
 import { useGroupStore } from '@/stores/groupStore';
-import { colors, spacing } from '@/theme';
+import { colors, spacing } from '@/styles';
 import { formatCurrency } from '@/utils/shareUtils';
 
 type DashboardNav = NativeStackNavigationProp<GroupStackParamList, 'GroupDashboard'>;
@@ -85,9 +79,7 @@ export default function GroupDashboardScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Members</Text>
-              <Pressable
-                onPress={() => navigation.navigate('AddMembers', { groupId })}
-              >
+              <Pressable onPress={() => navigation.navigate('AddMembers', { groupId })}>
                 <Text style={styles.addLink}>+ Add</Text>
               </Pressable>
             </View>
@@ -142,9 +134,7 @@ export default function GroupDashboardScreen() {
             <Text style={styles.sectionTitle}>Recent Expenses</Text>
             <View style={styles.expensesEmpty}>
               <Text style={styles.expensesEmptyText}>No expenses yet</Text>
-              <Text style={styles.expensesEmptySubtext}>
-                Tap "Add Expense" to get started
-              </Text>
+              <Text style={styles.expensesEmptySubtext}>Tap "Add Expense" to get started</Text>
             </View>
           </View>
         </View>

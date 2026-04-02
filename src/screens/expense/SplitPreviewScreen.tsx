@@ -2,9 +2,9 @@ import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, ScrollView, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from 'react-native-paper';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { colors, spacing } from '@/theme';
-import { GroupStackParamList } from '@/navigation/types';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { colors, spacing } from '@/styles';
+import type { GroupStackParamList } from '@/navigation/types';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useGroupStore } from '@/stores/groupStore';
 import { useAuthStore } from '@/stores/authStore';
@@ -26,10 +26,7 @@ export default function SplitPreviewScreen({ navigation, route }: Props) {
 
   const total = useMemo(() => grandTotal(items), [items]);
 
-  const splits = useMemo(
-    () => splitsToRecord(items, memberIds),
-    [items, memberIds]
-  );
+  const splits = useMemo(() => splitsToRecord(items, memberIds), [items, memberIds]);
 
   // Determine who paid and how much
   const paidBy = draftExpense?.paidBy ?? {};
@@ -51,14 +48,9 @@ export default function SplitPreviewScreen({ navigation, route }: Props) {
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
-      <ScrollView
-        style={styles.flex}
-        contentContainerStyle={styles.scrollContent}
-      >
+      <ScrollView style={styles.flex} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.heading}>Split Preview</Text>
-        <Text style={styles.subheading}>
-          Review the final breakdown before saving.
-        </Text>
+        <Text style={styles.subheading}>Review the final breakdown before saving.</Text>
 
         {/* Expense title */}
         {draftExpense?.title ? (
@@ -86,14 +78,9 @@ export default function SplitPreviewScreen({ navigation, route }: Props) {
               <View style={styles.personRow}>
                 <View style={styles.personAvatar}>
                   {member.photoURL ? (
-                    <Image
-                      source={{ uri: member.photoURL }}
-                      style={styles.personAvatarImage}
-                    />
+                    <Image source={{ uri: member.photoURL }} style={styles.personAvatarImage} />
                   ) : (
-                    <Text style={styles.personAvatarText}>
-                      {getInitials(member.displayName)}
-                    </Text>
+                    <Text style={styles.personAvatarText}>{getInitials(member.displayName)}</Text>
                   )}
                 </View>
                 <View style={styles.personInfo}>
@@ -101,9 +88,7 @@ export default function SplitPreviewScreen({ navigation, route }: Props) {
                     {member.displayName}
                     {uid === firebaseUid ? ' (You)' : ''}
                   </Text>
-                  <Text style={styles.personShare}>
-                    Share: {formatCurrency(roundedShare)}
-                  </Text>
+                  <Text style={styles.personShare}>Share: {formatCurrency(roundedShare)}</Text>
                 </View>
               </View>
 
@@ -115,12 +100,7 @@ export default function SplitPreviewScreen({ navigation, route }: Props) {
                     </Text>
                   </View>
                 )}
-                <View
-                  style={[
-                    styles.netBadge,
-                    roundedNet > 0 ? styles.netOwes : styles.netGets,
-                  ]}
-                >
+                <View style={[styles.netBadge, roundedNet > 0 ? styles.netOwes : styles.netGets]}>
                   <Text
                     style={[
                       styles.netBadgeText,
@@ -130,8 +110,8 @@ export default function SplitPreviewScreen({ navigation, route }: Props) {
                     {roundedNet > 0
                       ? `Owes ${formatCurrency(roundedNet)}`
                       : roundedNet < 0
-                      ? `Gets back ${formatCurrency(Math.abs(roundedNet))}`
-                      : 'Settled'}
+                        ? `Gets back ${formatCurrency(Math.abs(roundedNet))}`
+                        : 'Settled'}
                   </Text>
                 </View>
               </View>
@@ -147,13 +127,9 @@ export default function SplitPreviewScreen({ navigation, route }: Props) {
               {item.name}
             </Text>
             <View style={styles.itemMeta}>
-              {item.gstRate > 0 && (
-                <Text style={styles.itemGst}>+{item.gstRate}% GST</Text>
-              )}
+              {item.gstRate > 0 && <Text style={styles.itemGst}>+{item.gstRate}% GST</Text>}
               <Text style={styles.itemPrice}>
-                {formatCurrency(
-                  Math.round((item.price + (item.gstAmount || 0)) * 100) / 100
-                )}
+                {formatCurrency(Math.round((item.price + (item.gstAmount || 0)) * 100) / 100)}
               </Text>
             </View>
           </View>
@@ -163,9 +139,7 @@ export default function SplitPreviewScreen({ navigation, route }: Props) {
       <View style={styles.bottomBar}>
         <View style={styles.totalRow}>
           <Text style={styles.totalLabel}>Grand Total</Text>
-          <Text style={styles.totalAmount}>
-            {formatCurrency(Math.round(total * 100) / 100)}
-          </Text>
+          <Text style={styles.totalAmount}>{formatCurrency(Math.round(total * 100) / 100)}</Text>
         </View>
         <Button
           mode="contained"

@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { Expense, ExpenseItem } from '@/types';
+import type { Expense, ExpenseItem } from '@/types';
 import {
   createExpense as fbCreateExpense,
   subscribeToExpenses,
@@ -31,11 +31,7 @@ interface ExpenseState {
 
   subscribeToExpenses: (groupId: string) => () => void;
 
-  saveExpense: (
-    groupId: string,
-    creatorUid: string,
-    memberIds: string[]
-  ) => Promise<string | null>;
+  saveExpense: (groupId: string, creatorUid: string, memberIds: string[]) => Promise<string | null>;
 
   deleteExpense: (groupId: string, expenseId: string, amount: number) => Promise<void>;
 }

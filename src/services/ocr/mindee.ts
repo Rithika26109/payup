@@ -1,5 +1,5 @@
 import { uploadImage } from '@/services/firebase/storage';
-import { ExpenseItem } from '@/types';
+import type { ExpenseItem } from '@/types';
 
 interface ScannedItem {
   name: string;
@@ -14,10 +14,7 @@ interface ScannedItem {
  * @param groupId - Group ID (used for storage path)
  * @returns Array of scanned items
  */
-export async function scanReceipt(
-  imageUri: string,
-  groupId: string
-): Promise<ScannedItem[]> {
+export async function scanReceipt(imageUri: string, groupId: string): Promise<ScannedItem[]> {
   // Upload image to Firebase Storage
   const timestamp = Date.now();
   const storagePath = `groups/${groupId}/bills/scan_${timestamp}.jpg`;

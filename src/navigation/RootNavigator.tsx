@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { ActivityIndicator, View, StyleSheet } from 'react-native';
-import { RootStackParamList } from './types';
+import type { RootStackParamList } from './types';
 import { useAuthStore } from '@/stores/authStore';
-import { colors } from '@/theme';
+import { colors } from '@/styles';
 
 import MainTabs from './MainTabs';
 import AuthStack from './AuthStack';

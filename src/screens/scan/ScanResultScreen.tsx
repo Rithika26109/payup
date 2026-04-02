@@ -1,16 +1,23 @@
 import React, { useState } from 'react';
 import {
-  View, Text, StyleSheet, FlatList, Pressable, Alert, ActivityIndicator,
+  View,
+  Text,
+  StyleSheet,
+  FlatList,
+  Pressable,
+  Alert,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, TextInput, IconButton } from 'react-native-paper';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { GroupStackParamList } from '@/navigation/types';
+import type { RouteProp } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { GroupStackParamList } from '@/navigation/types';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useAuthStore } from '@/stores/authStore';
-import { ExpenseItem } from '@/types';
-import { colors, spacing } from '@/theme';
+import type { ExpenseItem } from '@/types';
+import { colors, spacing } from '@/styles';
 
 type Nav = NativeStackNavigationProp<GroupStackParamList, 'ScanResult'>;
 type Route = RouteProp<GroupStackParamList, 'ScanResult'>;
@@ -146,8 +153,10 @@ const styles = StyleSheet.create({
   list: { padding: spacing.lg },
   hint: { fontSize: 14, color: colors.textSecondary, marginBottom: spacing.md },
   itemRow: {
-    flexDirection: 'row', alignItems: 'center',
-    marginBottom: spacing.sm, gap: spacing.xs,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: spacing.sm,
+    gap: spacing.xs,
   },
   nameInput: { flex: 2, backgroundColor: colors.surface },
   priceInput: { flex: 1, backgroundColor: colors.surface },
@@ -156,12 +165,17 @@ const styles = StyleSheet.create({
   scanningState: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
   scanningText: { fontSize: 18, color: colors.textSecondary },
   footer: {
-    padding: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border,
+    padding: spacing.lg,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
     backgroundColor: colors.surface,
   },
   totalText: {
-    fontSize: 18, fontWeight: '700', color: colors.textPrimary,
-    textAlign: 'center', marginBottom: spacing.md,
+    fontSize: 18,
+    fontWeight: '700',
+    color: colors.textPrimary,
+    textAlign: 'center',
+    marginBottom: spacing.md,
   },
   useButton: { borderRadius: 12 },
   buttonContent: { height: 48 },

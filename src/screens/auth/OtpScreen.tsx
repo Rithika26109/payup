@@ -1,20 +1,14 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TextInput,
-  Alert,
-  Pressable,
-} from 'react-native';
+import { View, Text, StyleSheet, TextInput, Alert, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from 'react-native-paper';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { AuthStackParamList } from '@/navigation/types';
+import type { RouteProp } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { AuthStackParamList } from '@/navigation/types';
 import { verifyOtp } from '@/services/firebase/auth';
 import { useAuthStore } from '@/stores/authStore';
-import { colors, spacing } from '@/theme';
+import { colors, spacing } from '@/styles';
 
 type OtpNav = NativeStackNavigationProp<AuthStackParamList, 'Otp'>;
 type OtpRoute = RouteProp<AuthStackParamList, 'Otp'>;
@@ -58,7 +52,7 @@ export default function OtpScreen() {
         handleVerify(fullOtp);
       }
     },
-    [otp]
+    [otp],
   );
 
   const handleKeyPress = (key: string, index: number) => {
@@ -100,20 +94,17 @@ export default function OtpScreen() {
         </Pressable>
 
         <Text style={styles.title}>Enter verification code</Text>
-        <Text style={styles.subtitle}>
-          We sent a 6-digit code to {phoneNumber}
-        </Text>
+        <Text style={styles.subtitle}>We sent a 6-digit code to {phoneNumber}</Text>
 
         {/* OTP Input Boxes */}
         <View style={styles.otpRow}>
           {Array.from({ length: OTP_LENGTH }).map((_, index) => (
             <TextInput
               key={index}
-              ref={(ref) => { inputRefs.current[index] = ref; }}
-              style={[
-                styles.otpBox,
-                otp[index] ? styles.otpBoxFilled : null,
-              ]}
+              ref={(ref) => {
+                inputRefs.current[index] = ref;
+              }}
+              style={[styles.otpBox, otp[index] ? styles.otpBoxFilled : null]}
               value={otp[index]}
               onChangeText={(value) => handleOtpChange(value.slice(-1), index)}
               onKeyPress={({ nativeEvent }) => handleKeyPress(nativeEvent.key, index)}
@@ -141,9 +132,7 @@ export default function OtpScreen() {
         {/* Resend */}
         <View style={styles.resendRow}>
           {resendTimer > 0 ? (
-            <Text style={styles.resendTimer}>
-              Resend code in {resendTimer}s
-            </Text>
+            <Text style={styles.resendTimer}>Resend code in {resendTimer}s</Text>
           ) : (
             <Pressable onPress={handleResend}>
               <Text style={styles.resendLink}>Resend code</Text>

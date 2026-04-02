@@ -1,22 +1,14 @@
 import React, { useEffect } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  Pressable,
-  Image,
-  TextInput,
-} from 'react-native';
+import { View, Text, StyleSheet, FlatList, Pressable, Image, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
-import { GroupStackParamList } from '@/navigation/types';
+import type { GroupStackParamList } from '@/navigation/types';
 import { useAuthStore } from '@/stores/authStore';
 import { useGroupStore } from '@/stores/groupStore';
-import { Group } from '@/types';
-import { colors, spacing, borderRadius } from '@/theme';
+import type { Group } from '@/types';
+import { colors, spacing, borderRadius } from '@/styles';
 import { formatCurrency } from '@/utils/shareUtils';
 
 type HomeNav = NativeStackNavigationProp<GroupStackParamList>;
@@ -73,7 +65,9 @@ export default function HomeScreen() {
 
         <View style={styles.cardBody}>
           <View style={styles.cardInfo}>
-            <Text style={styles.cardName} numberOfLines={1}>{item.name}</Text>
+            <Text style={styles.cardName} numberOfLines={1}>
+              {item.name}
+            </Text>
             <Text style={styles.cardMembers}>
               {memberCount} {memberCount === 1 ? 'member' : 'members'}
             </Text>
@@ -133,15 +127,10 @@ export default function HomeScreen() {
       </View>
 
       {/* Quick Split Promo Card */}
-      <Pressable
-        style={styles.promoCard}
-        onPress={() => navigation.navigate('QuickSplit')}
-      >
+      <Pressable style={styles.promoCard} onPress={() => navigation.navigate('QuickSplit')}>
         <View style={styles.promoContent}>
           <Text style={styles.promoTitle}>Quick Split</Text>
-          <Text style={styles.promoSubtitle}>
-            Split a bill instantly — no sign-up needed
-          </Text>
+          <Text style={styles.promoSubtitle}>Split a bill instantly — no sign-up needed</Text>
           <View style={styles.promoButton}>
             <Text style={styles.promoButtonText}>Split Now</Text>
           </View>
@@ -169,10 +158,7 @@ export default function HomeScreen() {
       <Text style={styles.emptySubtitle}>
         Create your first group to start splitting bills with friends
       </Text>
-      <Pressable
-        style={styles.emptyButton}
-        onPress={() => navigation.navigate('CreateGroup')}
-      >
+      <Pressable style={styles.emptyButton} onPress={() => navigation.navigate('CreateGroup')}>
         <Ionicons name="add" size={20} color={colors.textInverse} />
         <Text style={styles.emptyButtonText}>Create Group</Text>
       </Pressable>
@@ -202,10 +188,7 @@ export default function HomeScreen() {
       />
 
       {/* FAB */}
-      <Pressable
-        style={styles.fab}
-        onPress={() => navigation.navigate('CreateGroup')}
-      >
+      <Pressable style={styles.fab} onPress={() => navigation.navigate('CreateGroup')}>
         <Ionicons name="add" size={28} color={colors.textInverse} />
       </Pressable>
     </SafeAreaView>

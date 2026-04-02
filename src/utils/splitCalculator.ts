@@ -1,4 +1,4 @@
-import { ExpenseItem } from '@/types';
+import type { ExpenseItem } from '@/types';
 import { itemTotalWithGst } from './gstCalculator';
 
 /**
@@ -12,10 +12,7 @@ import { itemTotalWithGst } from './gstCalculator';
  *
  * Rounding: remainder (in paisa) goes to the first person in assignedTo.
  */
-export function calculateItemSplit(
-  item: ExpenseItem,
-  allMemberIds: string[]
-): Map<string, number> {
+export function calculateItemSplit(item: ExpenseItem, allMemberIds: string[]): Map<string, number> {
   const result = new Map<string, number>();
   const total = itemTotalWithGst(item);
 
@@ -71,7 +68,7 @@ export function calculateItemSplit(
 export function calculateExpenseSplits(
   items: ExpenseItem[],
   paidBy: Record<string, number>,
-  allMemberIds: string[]
+  allMemberIds: string[],
 ): Map<string, number> {
   // Step 1: Sum what each person owes across all items
   const owes = new Map<string, number>();
@@ -107,7 +104,7 @@ export function calculateExpenseSplits(
  */
 export function splitsToRecord(
   items: ExpenseItem[],
-  allMemberIds: string[]
+  allMemberIds: string[],
 ): Record<string, number> {
   const owes: Record<string, number> = {};
 

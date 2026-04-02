@@ -3,10 +3,7 @@ import * as Linking from 'expo-linking';
 /**
  * Share a group invite link via WhatsApp
  */
-export async function shareGroupInvite(
-  groupName: string,
-  inviteToken: string
-): Promise<void> {
+export async function shareGroupInvite(groupName: string, inviteToken: string): Promise<void> {
   const inviteUrl = `https://splitsmart.app/join/${inviteToken}`;
   const message =
     `Join my group "${groupName}" on SplitSmart!\n\n` +
@@ -20,9 +17,7 @@ export async function shareGroupInvite(
     await Linking.openURL(whatsappUrl);
   } else {
     // Fallback to generic share
-    await Linking.openURL(
-      `sms:?body=${encodeURIComponent(message)}`
-    );
+    await Linking.openURL(`sms:?body=${encodeURIComponent(message)}`);
   }
 }
 
@@ -31,7 +26,7 @@ export async function shareGroupInvite(
  */
 export async function shareSettlementSummary(
   groupName: string,
-  debts: Array<{ fromName: string; toName: string; amount: number; upiId: string | null }>
+  debts: Array<{ fromName: string; toName: string; amount: number; upiId: string | null }>,
 ): Promise<void> {
   let message = `SplitSmart — ${groupName}\n\n`;
 

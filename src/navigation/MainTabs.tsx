@@ -1,8 +1,8 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
-import { MainTabParamList } from './types';
-import { colors } from '@/theme';
+import type { MainTabParamList } from './types';
+import { colors } from '@/styles';
 
 import GroupStack from './GroupStack';
 import ActivityFeedScreen from '@/screens/activity/ActivityFeedScreen';
