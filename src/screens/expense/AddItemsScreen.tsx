@@ -123,6 +123,8 @@ export default function AddItemsScreen({ navigation, route }: Props) {
                   activeOutlineColor={colors.primary}
                   placeholderTextColor={colors.textTertiary}
                   dense
+                  accessibilityLabel={`Item ${index + 1} name`}
+                  accessibilityHint="Enter the name of this bill item"
                 />
                 <TextInput
                   mode="outlined"
@@ -136,6 +138,8 @@ export default function AddItemsScreen({ navigation, route }: Props) {
                   keyboardType="numeric"
                   dense
                   left={<TextInput.Affix text="₹" />}
+                  accessibilityLabel={`Item ${index + 1} price`}
+                  accessibilityHint="Enter the price of this bill item"
                 />
               </View>
               <IconButton
@@ -145,6 +149,9 @@ export default function AddItemsScreen({ navigation, route }: Props) {
                 onPress={() => removeItem(item.id)}
                 disabled={items.length <= 1}
                 style={styles.removeButton}
+                accessibilityLabel={`Remove item ${index + 1}${item.name ? `, ${item.name}` : ''}`}
+                accessibilityHint="Removes this item from the bill"
+                accessibilityState={{ disabled: items.length <= 1 }}
               />
             </View>
           ))}
@@ -155,6 +162,8 @@ export default function AddItemsScreen({ navigation, route }: Props) {
             onPress={addItem}
             style={styles.addButton}
             textColor={colors.primary}
+            accessibilityLabel="Add another item"
+            accessibilityHint="Adds a new empty item row to the bill"
           >
             Add Item
           </Button>
@@ -176,6 +185,9 @@ export default function AddItemsScreen({ navigation, route }: Props) {
             buttonColor={colors.primary}
             textColor={colors.textInverse}
             icon="arrow-right"
+            accessibilityLabel="Next, split items"
+            accessibilityHint="Proceeds to choose how items are split among members"
+            accessibilityState={{ disabled: validItemCount === 0 }}
           >
             Next: Split Items
           </Button>

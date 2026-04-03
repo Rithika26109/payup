@@ -66,7 +66,7 @@ export const useSettlementStore = create<SettlementState>((set) => ({
 
       return settlementId;
     } catch (error) {
-      console.error('Failed to create settlement:', error);
+      if (__DEV__) console.error('Failed to create settlement:', error);
       return null;
     }
   },

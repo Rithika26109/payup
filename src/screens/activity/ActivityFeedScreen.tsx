@@ -6,6 +6,7 @@ import { useGroupStore } from '@/stores/groupStore';
 import { subscribeToActivity } from '@/services/firebase/firestore';
 import type { ActivityItem } from '@/types';
 import { colors, spacing } from '@/styles';
+import { EmptyState, SkeletonRow } from '@/components/ui';
 
 const ACTIVITY_ICONS: Record<string, string> = {
   expense_added: '🧾',
@@ -17,7 +18,7 @@ const ACTIVITY_ICONS: Record<string, string> = {
 };
 
 export default function ActivityFeedScreen() {
-  const { groups } = useGroupStore();
+  const { groups, isLoading: groupsLoading } = useGroupStore();
   const { firebaseUid } = useAuthStore();
   const [activities, setActivities] = useState<Array<ActivityItem & { groupName: string }>>([]);
 
@@ -53,7 +54,10 @@ export default function ActivityFeedScreen() {
   };
 
   const renderItem = ({ item }: { item: ActivityItem & { groupName: string } }) => (
-    <View style={styles.activityRow}>
+    <View
+      style={styles.activityRow}
+      accessibilityLabel={`${item.actorName || 'Someone'} ${item.description}, ${item.groupName}, ${getTimeAgo(item.createdAt)}`}
+    >
       <Text style={styles.icon}>{ACTIVITY_ICONS[item.type] || '📌'}</Text>
       <View style={styles.activityInfo}>
         <Text style={styles.activityText}>
@@ -70,11 +74,20 @@ export default function ActivityFeedScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <Text style={styles.header}>Activity</Text>
-      {activities.length === 0 ? (
-        <View style={styles.emptyState}>
-          <Text style={styles.emptyTitle}>No activity yet</Text>
-          <Text style={styles.emptySubtitle}>Actions from your groups will appear here</Text>
+      {groupsLoading && activities.length === 0 ? (
+        <View style={styles.skeletonContainer}>
+          <SkeletonRow />
+          <SkeletonRow />
+          <SkeletonRow />
+          <SkeletonRow />
+          <SkeletonRow />
         </View>
+      ) : activities.length === 0 ? (
+        <EmptyState
+          icon="time-outline"
+          title="No activity yet"
+          subtitle="Actions from your groups will appear here"
+        />
       ) : (
         <FlatList
           data={activities}
@@ -121,12 +134,5 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   timeAgo: { fontSize: 12, color: colors.textTertiary },
-  emptyState: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  emptyTitle: {
-    fontSize: 20,
-    fontWeight: '600',
-    color: colors.textPrimary,
-    marginBottom: spacing.sm,
-  },
-  emptySubtitle: { fontSize: 16, color: colors.textSecondary },
+  skeletonContainer: { paddingHorizontal: spacing.lg, paddingTop: spacing.md },
 });

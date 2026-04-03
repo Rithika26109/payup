@@ -25,10 +25,20 @@ export default function CameraScreen() {
     return (
       <View style={styles.permissionContainer}>
         <Text style={styles.permissionText}>Camera permission is needed to scan bills</Text>
-        <Button mode="contained" onPress={requestPermission} buttonColor={colors.primary}>
+        <Button
+          mode="contained"
+          onPress={requestPermission}
+          buttonColor={colors.primary}
+          accessibilityLabel="Grant camera permission"
+        >
           Grant Permission
         </Button>
-        <Button mode="text" onPress={() => navigation.goBack()} textColor={colors.textSecondary}>
+        <Button
+          mode="text"
+          onPress={() => navigation.goBack()}
+          textColor={colors.textSecondary}
+          accessibilityLabel="Go back"
+        >
           Go Back
         </Button>
       </View>

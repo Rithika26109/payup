@@ -36,6 +36,7 @@ export default function MainTabs() {
         component={GroupStack}
         options={{
           tabBarLabel: 'Home',
+          tabBarAccessibilityLabel: 'Home',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="home-outline" size={size} color={color} />
           ),
@@ -46,6 +47,7 @@ export default function MainTabs() {
         component={ActivityFeedScreen}
         options={{
           tabBarLabel: 'Activity',
+          tabBarAccessibilityLabel: 'Activity',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="time-outline" size={size} color={color} />
           ),
@@ -56,6 +58,7 @@ export default function MainTabs() {
         component={ProfileScreen}
         options={{
           tabBarLabel: 'Profile',
+          tabBarAccessibilityLabel: 'Profile',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="person-outline" size={size} color={color} />
           ),

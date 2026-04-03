@@ -10,6 +10,7 @@ import { useGroupStore } from '@/stores/groupStore';
 import type { Group } from '@/types';
 import { colors, spacing, borderRadius } from '@/styles';
 import { formatCurrency } from '@/utils/shareUtils';
+import { EmptyState, SkeletonCard } from '@/components/ui';
 
 type HomeNav = NativeStackNavigationProp<GroupStackParamList>;
 
@@ -54,6 +55,8 @@ export default function HomeScreen() {
       <Pressable
         style={styles.card}
         onPress={() => navigation.navigate('GroupDashboard', { groupId: item.id })}
+        accessibilityRole="button"
+        accessibilityLabel={`${item.name}, ${memberCount} ${memberCount === 1 ? 'member' : 'members'}`}
       >
         {item.coverPhotoURL ? (
           <Image source={{ uri: item.coverPhotoURL }} style={styles.cardCover} />
@@ -110,6 +113,7 @@ export default function HomeScreen() {
           placeholder="Search bills, friends..."
           placeholderTextColor={colors.textTertiary}
           editable={false}
+          accessibilityLabel="Search bills and friends"
         />
       </View>
 
@@ -149,20 +153,23 @@ export default function HomeScreen() {
     </View>
   );
 
-  const renderEmptyState = () => (
-    <View style={styles.emptyState}>
-      <View style={styles.emptyIcon}>
-        <Ionicons name="people-outline" size={36} color={colors.textTertiary} />
-      </View>
-      <Text style={styles.emptyTitle}>No groups yet</Text>
-      <Text style={styles.emptySubtitle}>
-        Create your first group to start splitting bills with friends
-      </Text>
-      <Pressable style={styles.emptyButton} onPress={() => navigation.navigate('CreateGroup')}>
-        <Ionicons name="add" size={20} color={colors.textInverse} />
-        <Text style={styles.emptyButtonText}>Create Group</Text>
-      </Pressable>
+  const renderLoadingSkeleton = () => (
+    <View style={styles.skeletonContainer}>
+      <SkeletonCard />
+      <SkeletonCard />
+      <SkeletonCard />
     </View>
+  );
+
+  const renderEmptyState = () => (
+    <EmptyState
+      icon="people-outline"
+      title="No groups yet"
+      subtitle="Create your first group to start splitting bills with friends"
+      ctaLabel="Create Group"
+      ctaIcon="add"
+      onCtaPress={() => navigation.navigate('CreateGroup')}
+    />
   );
 
   return (
@@ -170,7 +177,11 @@ export default function HomeScreen() {
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>SplitSmart</Text>
-        <Pressable style={styles.avatar}>
+        <Pressable
+          style={styles.avatar}
+          accessibilityRole="button"
+          accessibilityLabel="Your profile"
+        >
           <Text style={styles.avatarText}>
             {user?.displayName?.charAt(0)?.toUpperCase() || '?'}
           </Text>
@@ -184,11 +195,17 @@ export default function HomeScreen() {
         renderItem={renderGroupCard}
         contentContainerStyle={styles.list}
         ListHeaderComponent={renderHeader}
-        ListEmptyComponent={isLoading ? null : renderEmptyState}
+        ListEmptyComponent={isLoading ? renderLoadingSkeleton : renderEmptyState}
       />
 
       {/* FAB */}
-      <Pressable style={styles.fab} onPress={() => navigation.navigate('CreateGroup')}>
+      <Pressable
+        style={styles.fab}
+        onPress={() => navigation.navigate('CreateGroup')}
+        accessibilityRole="button"
+        accessibilityLabel="Create group"
+        accessibilityHint="Opens group creation form"
+      >
         <Ionicons name="add" size={28} color={colors.textInverse} />
       </Pressable>
     </SafeAreaView>
@@ -384,48 +401,9 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 
-  // Empty state
-  emptyState: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.xl,
-    paddingTop: spacing.xxl,
-  },
-  emptyIcon: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: colors.surfaceVariant,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: spacing.lg,
-  },
-  emptyTitle: {
-    fontSize: 20,
-    fontWeight: '600',
-    color: colors.textPrimary,
-    marginBottom: spacing.sm,
-  },
-  emptySubtitle: {
-    fontSize: 14,
-    color: colors.textSecondary,
-    textAlign: 'center',
-    marginBottom: spacing.xl,
-  },
-  emptyButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.primary,
-    borderRadius: borderRadius.xl,
-    paddingVertical: 12,
-    paddingHorizontal: spacing.xl,
-    gap: spacing.sm,
-  },
-  emptyButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: colors.textInverse,
+  // Skeleton loading
+  skeletonContainer: {
+    paddingTop: spacing.md,
   },
 
   // FAB

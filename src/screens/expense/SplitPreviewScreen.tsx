@@ -149,6 +149,8 @@ export default function SplitPreviewScreen({ navigation, route }: Props) {
           buttonColor={colors.success}
           textColor={colors.textInverse}
           icon="check-circle"
+          accessibilityLabel="Confirm and save expense"
+          accessibilityHint="Saves this expense and returns to the group dashboard"
         >
           Confirm & Save
         </Button>

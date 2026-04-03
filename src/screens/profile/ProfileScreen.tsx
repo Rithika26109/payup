@@ -72,6 +72,7 @@ export default function ProfileScreen() {
           onPress={handleSignOut}
           textColor={colors.danger}
           style={styles.signOutButton}
+          accessibilityLabel="Sign out"
         >
           Sign Out
         </Button>

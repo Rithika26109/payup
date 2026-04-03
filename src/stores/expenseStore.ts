@@ -96,7 +96,7 @@ export const useExpenseStore = create<ExpenseState>((set, get) => ({
       set({ draftExpense: null });
       return expenseId;
     } catch (error) {
-      console.error('Failed to save expense:', error);
+      if (__DEV__) console.error('Failed to save expense:', error);
       return null;
     }
   },

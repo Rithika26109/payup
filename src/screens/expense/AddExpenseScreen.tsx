@@ -79,20 +79,35 @@ export default function AddExpenseScreen({ navigation, route }: Props) {
             outlineColor={colors.border}
             activeOutlineColor={colors.primary}
             placeholderTextColor={colors.textTertiary}
+            accessibilityLabel="Expense title"
+            accessibilityHint="Enter a title for this expense"
           />
         </View>
 
         <View style={styles.section}>
           <Text style={styles.label}>Date</Text>
           <View style={styles.dateRow}>
-            <IconButton icon="calendar" size={20} iconColor={colors.primary} />
-            <Text style={styles.dateText}>{formattedDate}</Text>
+            <IconButton
+              icon="calendar"
+              size={20}
+              iconColor={colors.primary}
+              accessibilityLabel="Calendar icon"
+            />
+            <Text style={styles.dateText} accessibilityLabel={`Expense date: ${formattedDate}`}>
+              {formattedDate}
+            </Text>
           </View>
         </View>
 
         <View style={styles.section}>
           <Text style={styles.label}>Paid by</Text>
-          <TouchableOpacity style={styles.paidByCard} activeOpacity={0.7}>
+          <TouchableOpacity
+            style={styles.paidByCard}
+            activeOpacity={0.7}
+            accessibilityRole="button"
+            accessibilityLabel={`Paid by ${currentUserName}`}
+            accessibilityHint="Tap to change who paid for this expense"
+          >
             <View style={styles.avatarPlaceholder}>
               <Text style={styles.avatarText}>{currentUserName.charAt(0).toUpperCase()}</Text>
             </View>
@@ -100,7 +115,12 @@ export default function AddExpenseScreen({ navigation, route }: Props) {
               <Text style={styles.paidByName}>{currentUserName}</Text>
               <Text style={styles.paidByHint}>Tap to change payer</Text>
             </View>
-            <IconButton icon="chevron-right" size={20} iconColor={colors.textTertiary} />
+            <IconButton
+              icon="chevron-right"
+              size={20}
+              iconColor={colors.textTertiary}
+              accessibilityLabel="Change payer"
+            />
           </TouchableOpacity>
         </View>
 
@@ -117,6 +137,8 @@ export default function AddExpenseScreen({ navigation, route }: Props) {
             placeholderTextColor={colors.textTertiary}
             multiline
             numberOfLines={2}
+            accessibilityLabel="Expense description"
+            accessibilityHint="Optionally add a note or description for this expense"
           />
         </View>
 
@@ -127,6 +149,8 @@ export default function AddExpenseScreen({ navigation, route }: Props) {
             onPress={() => {}}
             style={styles.actionButton}
             textColor={colors.primary}
+            accessibilityLabel="Attach photo of the bill"
+            accessibilityHint="Opens camera or photo library to attach a bill photo"
           >
             Attach Photo
           </Button>
@@ -143,6 +167,9 @@ export default function AddExpenseScreen({ navigation, route }: Props) {
           buttonColor={colors.primary}
           textColor={colors.textInverse}
           icon="plus"
+          accessibilityLabel="Add items"
+          accessibilityHint="Proceeds to add individual items to this expense"
+          accessibilityState={{ disabled: !isTitleValid }}
         >
           Add Items
         </Button>

@@ -98,7 +98,13 @@ export default function CreateGroupScreen() {
           keyboardShouldPersistTaps="handled"
         >
           {/* Cover Photo Picker */}
-          <Pressable style={styles.coverPhotoPicker} onPress={pickCoverPhoto}>
+          <Pressable
+            style={styles.coverPhotoPicker}
+            onPress={pickCoverPhoto}
+            accessibilityRole="button"
+            accessibilityLabel="Add cover photo"
+            accessibilityHint="Opens photo library to select a cover photo for the group"
+          >
             {coverPhotoUri ? (
               <Image source={{ uri: coverPhotoUri }} style={styles.coverPhotoImage} />
             ) : (
@@ -122,6 +128,8 @@ export default function CreateGroupScreen() {
               activeOutlineColor={colors.primary}
               textColor={colors.textPrimary}
               style={styles.textInput}
+              accessibilityLabel="Group name"
+              accessibilityHint="Enter a name for your new group"
             />
           </View>
         </ScrollView>
@@ -138,6 +146,9 @@ export default function CreateGroupScreen() {
             contentStyle={styles.buttonContent}
             labelStyle={styles.buttonLabel}
             style={styles.createButton}
+            accessibilityLabel={isCreating ? 'Creating group' : 'Create group'}
+            accessibilityHint="Creates the group and proceeds to add members"
+            accessibilityState={{ disabled: !groupName.trim() || isCreating }}
           >
             {isCreating ? 'Creating...' : 'Create Group'}
           </Button>

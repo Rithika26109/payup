@@ -207,7 +207,13 @@ export default function QuickSplitScreen() {
       >
         {/* Header */}
         <View style={styles.header}>
-          <Pressable onPress={() => navigation.goBack()} style={styles.backBtn}>
+          <Pressable
+            onPress={() => navigation.goBack()}
+            style={styles.backBtn}
+            accessibilityRole="button"
+            accessibilityLabel="Go back"
+            accessibilityHint="Returns to the previous screen"
+          >
             <Ionicons name="chevron-back" size={24} color={colors.textPrimary} />
           </Pressable>
           <Text style={styles.headerTitle}>Quick Split</Text>
@@ -232,6 +238,8 @@ export default function QuickSplitScreen() {
                 placeholderTextColor="rgba(255,255,255,0.4)"
                 keyboardType="decimal-pad"
                 autoFocus
+                accessibilityLabel="Total bill amount"
+                accessibilityHint="Enter the total bill amount to split"
               />
             </View>
           </View>
@@ -248,11 +256,17 @@ export default function QuickSplitScreen() {
                 placeholderTextColor={colors.textTertiary}
                 onSubmitEditing={addMember}
                 returnKeyType="done"
+                accessibilityLabel="Member name"
+                accessibilityHint="Enter a name and tap Add to include them in the split"
               />
               <Pressable
                 style={[styles.addBtn, !newMemberName.trim() && styles.addBtnDisabled]}
                 onPress={addMember}
                 disabled={!newMemberName.trim()}
+                accessibilityRole="button"
+                accessibilityLabel="Add member"
+                accessibilityHint="Adds the entered name as a member to the split"
+                accessibilityState={{ disabled: !newMemberName.trim() }}
               >
                 <Text style={styles.addBtnText}>Add</Text>
               </Pressable>
@@ -269,6 +283,9 @@ export default function QuickSplitScreen() {
                     onPress={() => removeMember(m.id)}
                     hitSlop={8}
                     style={styles.chipRemove}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Remove ${m.name}`}
+                    accessibilityHint={`Removes ${m.name} from the split`}
                   >
                     <Ionicons name="close" size={12} color={colors.textSecondary} />
                   </Pressable>
@@ -288,6 +305,10 @@ export default function QuickSplitScreen() {
                       key={mode.key}
                       style={[styles.modePill, splitMode === mode.key && styles.modePillActive]}
                       onPress={() => setSplitMode(mode.key)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${mode.label} split mode`}
+                      accessibilityHint={`Switches to ${mode.label.toLowerCase()} split method`}
+                      accessibilityState={{ selected: splitMode === mode.key }}
                     >
                       <Text
                         style={[
@@ -315,7 +336,12 @@ export default function QuickSplitScreen() {
                 <View style={styles.section}>
                   <View style={styles.modeHeader}>
                     <Text style={styles.sectionTitle}>Set Percentages</Text>
-                    <Pressable onPress={splitPercentageEqually}>
+                    <Pressable
+                      onPress={splitPercentageEqually}
+                      accessibilityRole="button"
+                      accessibilityLabel="Split percentages equally"
+                      accessibilityHint="Distributes percentages equally among all members"
+                    >
                       <Text style={styles.equalizeBtn}>Split equally</Text>
                     </Pressable>
                   </View>
@@ -342,6 +368,8 @@ export default function QuickSplitScreen() {
                           keyboardType="decimal-pad"
                           placeholder="0"
                           placeholderTextColor={colors.textTertiary}
+                          accessibilityLabel={`Percentage for ${m.name}`}
+                          accessibilityHint={`Enter the percentage of the bill for ${m.name}`}
                         />
                         <Text style={styles.inputSuffix}>%</Text>
                       </View>
@@ -380,6 +408,8 @@ export default function QuickSplitScreen() {
                           keyboardType="decimal-pad"
                           placeholder="0.00"
                           placeholderTextColor={colors.textTertiary}
+                          accessibilityLabel={`Amount for ${m.name}`}
+                          accessibilityHint={`Enter the exact amount for ${m.name}`}
                         />
                       </View>
                     </View>
@@ -403,13 +433,24 @@ export default function QuickSplitScreen() {
                           onPress={() =>
                             updateShares(m.id, String(Math.max(1, (shares[m.id] || 1) - 1)))
                           }
+                          accessibilityRole="button"
+                          accessibilityLabel={`Decrease shares for ${m.name}`}
+                          accessibilityHint={`Reduces ${m.name}'s share count by one`}
                         >
                           <Ionicons name="remove" size={18} color={colors.primary} />
                         </Pressable>
-                        <Text style={styles.sharesValue}>{shares[m.id] || 1}</Text>
+                        <Text
+                          style={styles.sharesValue}
+                          accessibilityLabel={`${m.name} has ${shares[m.id] || 1} shares`}
+                        >
+                          {shares[m.id] || 1}
+                        </Text>
                         <Pressable
                           style={styles.sharesBtn}
                           onPress={() => updateShares(m.id, String((shares[m.id] || 1) + 1))}
+                          accessibilityRole="button"
+                          accessibilityLabel={`Increase shares for ${m.name}`}
+                          accessibilityHint={`Increases ${m.name}'s share count by one`}
                         >
                           <Ionicons name="add" size={18} color={colors.primary} />
                         </Pressable>
@@ -445,7 +486,13 @@ export default function QuickSplitScreen() {
                     </Text>
                   </View>
 
-                  <Pressable style={styles.shareBtn} onPress={handleShare}>
+                  <Pressable
+                    style={styles.shareBtn}
+                    onPress={handleShare}
+                    accessibilityRole="button"
+                    accessibilityLabel="Share via WhatsApp"
+                    accessibilityHint="Shares the split breakdown via WhatsApp or SMS"
+                  >
                     <Ionicons name="logo-whatsapp" size={20} color={colors.textInverse} />
                     <Text style={styles.shareBtnText}>Share via WhatsApp</Text>
                   </Pressable>

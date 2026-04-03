@@ -148,6 +148,10 @@ export default function ItemSplitScreen({ navigation, route }: Props) {
                     ]}
                     onPress={() => updateItemSplit(index, pill.type)}
                     activeOpacity={0.7}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${pill.label} split for ${item.name}`}
+                    accessibilityHint={`Sets the split mode to ${pill.label} for this item`}
+                    accessibilityState={{ selected: isActive }}
                   >
                     <Text
                       style={[
@@ -177,6 +181,10 @@ export default function ItemSplitScreen({ navigation, route }: Props) {
                         style={styles.avatarContainer}
                         onPress={() => toggleMember(index, uid)}
                         activeOpacity={0.7}
+                        accessibilityRole="button"
+                        accessibilityLabel={`${member.displayName}${isSelected ? ', selected' : ', not selected'}`}
+                        accessibilityHint={`${isSelected ? 'Remove' : 'Add'} ${member.displayName} from the split`}
+                        accessibilityState={{ selected: isSelected }}
                       >
                         <View style={[styles.avatar, isSelected && styles.avatarSelected]}>
                           {member.photoURL ? (
@@ -245,6 +253,8 @@ export default function ItemSplitScreen({ navigation, route }: Props) {
           buttonColor={colors.primary}
           textColor={colors.textInverse}
           icon="arrow-right"
+          accessibilityLabel="Next, set GST rates"
+          accessibilityHint="Proceeds to set GST rates for each item"
         >
           Next: GST
         </Button>

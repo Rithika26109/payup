@@ -100,7 +100,10 @@ export default function ScanResultScreen() {
           <Text style={styles.hint}>Edit items if the scan missed anything</Text>
         }
         renderItem={({ item, index }) => (
-          <View style={styles.itemRow}>
+          <View
+            style={styles.itemRow}
+            accessibilityLabel={`Item ${index + 1}: ${item.name || 'unnamed'}, ${item.price ? `${item.price} rupees` : 'no price'}`}
+          >
             <TextInput
               mode="outlined"
               placeholder="Item name"
@@ -110,6 +113,7 @@ export default function ScanResultScreen() {
               outlineColor={colors.border}
               activeOutlineColor={colors.primary}
               dense
+              accessibilityLabel={`Item ${index + 1} name`}
             />
             <TextInput
               mode="outlined"
@@ -121,8 +125,14 @@ export default function ScanResultScreen() {
               outlineColor={colors.border}
               activeOutlineColor={colors.primary}
               dense
+              accessibilityLabel={`Item ${index + 1} price in rupees`}
             />
-            <IconButton icon="close" size={20} onPress={() => removeItem(index)} />
+            <IconButton
+              icon="close"
+              size={20}
+              onPress={() => removeItem(index)}
+              accessibilityLabel={`Remove item ${index + 1}`}
+            />
           </View>
         )}
         ListFooterComponent={

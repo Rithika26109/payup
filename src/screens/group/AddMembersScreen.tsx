@@ -49,7 +49,13 @@ export default function AddMembersScreen() {
   useLayoutEffect(() => {
     navigation.setOptions({
       headerRight: () => (
-        <Pressable onPress={handleDone} hitSlop={8}>
+        <Pressable
+          onPress={handleDone}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel="Done"
+          accessibilityHint="Finishes adding members and goes to the group dashboard"
+        >
           <Text style={styles.headerDoneText}>Done</Text>
         </Pressable>
       ),
@@ -118,7 +124,11 @@ export default function AddMembersScreen() {
   };
 
   const renderMemberChip = ({ item }: { item: AddedMember }) => (
-    <View style={styles.memberChip}>
+    <View
+      style={styles.memberChip}
+      accessibilityRole="text"
+      accessibilityLabel={`Member: ${item.displayName}`}
+    >
       <Ionicons name="person" size={14} color={colors.primary} />
       <Text style={styles.memberChipText}>{item.displayName}</Text>
     </View>
@@ -164,6 +174,8 @@ export default function AddMembersScreen() {
                 activeOutlineColor={colors.primary}
                 textColor={colors.textPrimary}
                 style={styles.phoneInput}
+                accessibilityLabel="Phone number"
+                accessibilityHint="Enter a 10-digit phone number to search for a member"
               />
             </View>
             <Button
@@ -175,6 +187,9 @@ export default function AddMembersScreen() {
               textColor={colors.textInverse}
               contentStyle={styles.searchButtonContent}
               style={styles.searchButton}
+              accessibilityLabel="Search for member"
+              accessibilityHint="Searches for a SplitSmart user by phone number"
+              accessibilityState={{ disabled: phoneNumber.length < 10 || isSearching }}
             >
               Search
             </Button>
@@ -202,6 +217,8 @@ export default function AddMembersScreen() {
                 buttonColor={colors.primary}
                 textColor={colors.textInverse}
                 compact
+                accessibilityLabel={`Add ${foundUser?.displayName ?? 'member'} to group`}
+                accessibilityHint="Adds this user as a member of the group"
               >
                 Add
               </Button>
@@ -219,6 +236,8 @@ export default function AddMembersScreen() {
             contentStyle={styles.doneButtonContent}
             labelStyle={styles.doneButtonLabel}
             style={styles.doneButton}
+            accessibilityLabel="Done adding members"
+            accessibilityHint="Finishes adding members and goes to the group dashboard"
           >
             Done
           </Button>

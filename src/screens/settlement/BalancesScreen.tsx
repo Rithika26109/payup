@@ -9,8 +9,8 @@ import type { GroupStackParamList } from '@/navigation/types';
 import { useGroupStore } from '@/stores/groupStore';
 import { useAuthStore } from '@/stores/authStore';
 import { colors, spacing } from '@/styles';
-import { formatCurrency } from '@/utils/shareUtils';
-import { shareSettlementSummary } from '@/utils/shareUtils';
+import { formatCurrency, shareSettlementSummary } from '@/utils/shareUtils';
+import { SkeletonRow } from '@/components/ui';
 
 type Nav = NativeStackNavigationProp<GroupStackParamList, 'Balances'>;
 type Route = RouteProp<GroupStackParamList, 'Balances'>;
@@ -30,7 +30,17 @@ export default function BalancesScreen() {
   const { currentGroup } = useGroupStore();
   const { firebaseUid } = useAuthStore();
 
-  if (!currentGroup || !firebaseUid) return null;
+  if (!currentGroup || !firebaseUid) {
+    return (
+      <SafeAreaView style={styles.container} edges={['bottom']}>
+        <View style={styles.list}>
+          <SkeletonRow />
+          <SkeletonRow />
+          <SkeletonRow />
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   const debts: DebtItem[] = [];
   const allDebts = currentGroup.simplifiedDebts || {};
@@ -75,38 +85,41 @@ export default function BalancesScreen() {
     shareSettlementSummary(currentGroup.name, shareDebts);
   };
 
-  const renderDebt = ({ item }: { item: DebtItem }) => (
-    <View style={styles.debtCard}>
-      <View style={styles.debtAvatar}>
-        <Text style={styles.debtAvatarText}>{item.name.charAt(0).toUpperCase()}</Text>
+  const renderDebt = ({ item }: { item: DebtItem }) => {
+    const debtText = item.iOwe ? `You owe ${item.name}` : `${item.name} owes you`;
+    const amountInRupees = `${Math.round(item.amount)} rupees`;
+    return (
+      <View style={styles.debtCard} accessibilityLabel={`${debtText}, ${amountInRupees}`}>
+        <View style={styles.debtAvatar}>
+          <Text style={styles.debtAvatarText}>{item.name.charAt(0).toUpperCase()}</Text>
+        </View>
+        <View style={styles.debtInfo}>
+          <Text style={styles.debtText}>{debtText}</Text>
+          <Text style={[styles.debtAmount, { color: item.iOwe ? colors.danger : colors.success }]}>
+            {formatCurrency(item.amount)}
+          </Text>
+        </View>
+        {item.iOwe && (
+          <Button
+            mode="contained"
+            compact
+            onPress={() =>
+              navigation.navigate('Settle', {
+                groupId,
+                toUid: item.uid,
+                amount: item.amount,
+              })
+            }
+            buttonColor={colors.primary}
+            style={styles.settleButton}
+            accessibilityLabel={`Settle with ${item.name}`}
+          >
+            Settle
+          </Button>
+        )}
       </View>
-      <View style={styles.debtInfo}>
-        <Text style={styles.debtText}>
-          {item.iOwe ? `You owe ${item.name}` : `${item.name} owes you`}
-        </Text>
-        <Text style={[styles.debtAmount, { color: item.iOwe ? colors.danger : colors.success }]}>
-          {formatCurrency(item.amount)}
-        </Text>
-      </View>
-      {item.iOwe && (
-        <Button
-          mode="contained"
-          compact
-          onPress={() =>
-            navigation.navigate('Settle', {
-              groupId,
-              toUid: item.uid,
-              amount: item.amount,
-            })
-          }
-          buttonColor={colors.primary}
-          style={styles.settleButton}
-        >
-          Settle
-        </Button>
-      )}
-    </View>
-  );
+    );
+  };
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
@@ -131,6 +144,7 @@ export default function BalancesScreen() {
             icon="share-variant"
             onPress={handleShare}
             textColor={colors.primary}
+            accessibilityLabel="Share balances on WhatsApp"
           >
             Share on WhatsApp
           </Button>

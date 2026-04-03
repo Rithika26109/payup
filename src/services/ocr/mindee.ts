@@ -27,7 +27,7 @@ export async function scanReceipt(imageUri: string, groupId: string): Promise<Sc
   // return result.data.items;
 
   // Placeholder: return empty array until Cloud Function is deployed
-  console.log('OCR scan requested for:', downloadUrl);
+  if (__DEV__) console.log('OCR scan requested for:', downloadUrl);
   return [];
 }
 

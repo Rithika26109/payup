@@ -98,6 +98,7 @@ export default function SettleScreen() {
           style={styles.amountInput}
           outlineColor={colors.border}
           activeOutlineColor={colors.primary}
+          accessibilityLabel="Settlement amount in rupees"
         />
 
         {/* Transaction ID (optional) */}
@@ -110,6 +111,7 @@ export default function SettleScreen() {
           style={styles.input}
           outlineColor={colors.border}
           activeOutlineColor={colors.primary}
+          accessibilityLabel="Transaction ID, optional"
         />
 
         {/* Actions */}
@@ -122,6 +124,7 @@ export default function SettleScreen() {
               buttonColor={colors.primary}
               style={styles.actionButton}
               contentStyle={styles.buttonContent}
+              accessibilityLabel={`Pay ${payeeName} via UPI`}
             >
               Pay via UPI
             </Button>
@@ -136,6 +139,7 @@ export default function SettleScreen() {
             buttonColor={colors.success}
             style={styles.actionButton}
             contentStyle={styles.buttonContent}
+            accessibilityLabel="Confirm payment"
           >
             Confirm Payment
           </Button>
@@ -149,6 +153,7 @@ export default function SettleScreen() {
             textColor={colors.textSecondary}
             style={styles.actionButton}
             contentStyle={styles.buttonContent}
+            accessibilityLabel="Mark as cash payment"
           >
             Mark as Cash
           </Button>

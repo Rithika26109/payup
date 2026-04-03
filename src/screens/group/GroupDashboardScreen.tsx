@@ -1,15 +1,18 @@
 import React, { useEffect } from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable, Image } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, Image, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button, IconButton } from 'react-native-paper';
+import { Button } from 'react-native-paper';
 import type { RouteProp } from '@react-navigation/native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { GroupStackParamList } from '@/navigation/types';
 import { useAuthStore } from '@/stores/authStore';
 import { useGroupStore } from '@/stores/groupStore';
+import { useExpenseStore } from '@/stores/expenseStore';
 import { colors, spacing } from '@/styles';
 import { formatCurrency } from '@/utils/shareUtils';
+import { EmptyState, Skeleton, SkeletonAvatar, SkeletonRow, SwipeableRow } from '@/components/ui';
+import type { Expense } from '@/types';
 
 type DashboardNav = NativeStackNavigationProp<GroupStackParamList, 'GroupDashboard'>;
 type DashboardRoute = RouteProp<GroupStackParamList, 'GroupDashboard'>;
@@ -20,17 +23,34 @@ export default function GroupDashboardScreen() {
   const { groupId } = route.params;
   const { firebaseUid } = useAuthStore();
   const { currentGroup, subscribeToCurrentGroup } = useGroupStore();
+  const { expenses, subscribeToExpenses, deleteExpense } = useExpenseStore();
 
   useEffect(() => {
-    const unsubscribe = subscribeToCurrentGroup(groupId);
-    return unsubscribe;
-  }, [groupId, subscribeToCurrentGroup]);
+    const unsubGroup = subscribeToCurrentGroup(groupId);
+    const unsubExpenses = subscribeToExpenses(groupId);
+    return () => {
+      unsubGroup();
+      unsubExpenses();
+    };
+  }, [groupId, subscribeToCurrentGroup, subscribeToExpenses]);
 
   if (!currentGroup) {
     return (
       <SafeAreaView style={styles.container}>
-        <View style={styles.loading}>
-          <Text style={styles.loadingText}>Loading group...</Text>
+        <View>
+          <Skeleton width="100%" height={120} borderRadius={0} />
+          <View style={styles.body}>
+            <Skeleton width="60%" height={28} style={styles.skeletonSpacing} />
+            <View style={styles.membersRow}>
+              <SkeletonAvatar />
+              <SkeletonAvatar />
+              <SkeletonAvatar />
+            </View>
+            <View style={styles.skeletonSpacing}>
+              <SkeletonRow />
+              <SkeletonRow />
+            </View>
+          </View>
         </View>
       </SafeAreaView>
     );
@@ -79,7 +99,11 @@ export default function GroupDashboardScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Members</Text>
-              <Pressable onPress={() => navigation.navigate('AddMembers', { groupId })}>
+              <Pressable
+                onPress={() => navigation.navigate('AddMembers', { groupId })}
+                accessibilityRole="button"
+                accessibilityLabel="Add member"
+              >
                 <Text style={styles.addLink}>+ Add</Text>
               </Pressable>
             </View>
@@ -129,13 +153,62 @@ export default function GroupDashboardScreen() {
             )}
           </View>
 
-          {/* Recent Expenses placeholder */}
+          {/* Recent Expenses */}
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Recent Expenses</Text>
-            <View style={styles.expensesEmpty}>
-              <Text style={styles.expensesEmptyText}>No expenses yet</Text>
-              <Text style={styles.expensesEmptySubtext}>Tap "Add Expense" to get started</Text>
-            </View>
+            {expenses.length === 0 ? (
+              <EmptyState
+                icon="receipt-outline"
+                title="No expenses yet"
+                subtitle="Tap 'Add Expense' to get started"
+                ctaLabel="Add Expense"
+                onCtaPress={() => navigation.navigate('AddExpense', { groupId })}
+              />
+            ) : (
+              expenses.slice(0, 5).map((expense: Expense) => {
+                const payerNames = Object.keys(expense.paidBy)
+                  .map((uid) =>
+                    uid === firebaseUid
+                      ? 'You'
+                      : currentGroup.members[uid]?.displayName || 'Someone',
+                  )
+                  .join(', ');
+                const isCreator = expense.createdBy === firebaseUid;
+
+                return (
+                  <SwipeableRow
+                    key={expense.id}
+                    enabled={isCreator}
+                    onDelete={() => {
+                      Alert.alert(
+                        'Delete Expense',
+                        `Delete "${expense.title}"? This cannot be undone.`,
+                        [
+                          { text: 'Cancel', style: 'cancel' },
+                          {
+                            text: 'Delete',
+                            style: 'destructive',
+                            onPress: () => deleteExpense(groupId, expense.id, expense.totalAmount),
+                          },
+                        ],
+                      );
+                    }}
+                  >
+                    <View style={styles.expenseRow}>
+                      <View style={styles.expenseInfo}>
+                        <Text style={styles.expenseTitle} numberOfLines={1}>
+                          {expense.title}
+                        </Text>
+                        <Text style={styles.expenseMeta}>Paid by {payerNames}</Text>
+                      </View>
+                      <Text style={styles.expenseAmount}>
+                        {formatCurrency(expense.totalAmount)}
+                      </Text>
+                    </View>
+                  </SwipeableRow>
+                );
+              })
+            )}
           </View>
         </View>
       </ScrollView>
@@ -172,14 +245,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
-  loading: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  loadingText: {
-    fontSize: 16,
-    color: colors.textSecondary,
+  skeletonSpacing: {
+    marginTop: spacing.lg,
   },
   scroll: {
     paddingBottom: 100,
@@ -292,21 +359,33 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '700',
   },
-  expensesEmpty: {
-    backgroundColor: colors.surfaceVariant,
-    borderRadius: 12,
-    padding: spacing.xl,
+  expenseRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
+    backgroundColor: colors.surface,
+    padding: spacing.md,
+    borderRadius: 12,
+    marginBottom: spacing.sm,
   },
-  expensesEmptyText: {
+  expenseInfo: {
+    flex: 1,
+    marginRight: spacing.sm,
+  },
+  expenseTitle: {
     fontSize: 16,
     fontWeight: '500',
-    color: colors.textSecondary,
-    marginBottom: 4,
+    color: colors.textPrimary,
   },
-  expensesEmptySubtext: {
-    fontSize: 14,
-    color: colors.textTertiary,
+  expenseMeta: {
+    fontSize: 12,
+    color: colors.textSecondary,
+    marginTop: 2,
+  },
+  expenseAmount: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: colors.textPrimary,
   },
   actionBar: {
     position: 'absolute',

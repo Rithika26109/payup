@@ -96,7 +96,12 @@ export default function ProfileSetupScreen() {
           <Text style={styles.subtitle}>This helps your friends recognize you</Text>
 
           {/* Photo Picker */}
-          <Pressable onPress={handlePickPhoto} style={styles.photoContainer}>
+          <Pressable
+            onPress={handlePickPhoto}
+            style={styles.photoContainer}
+            accessibilityRole="button"
+            accessibilityLabel="Choose profile photo"
+          >
             {photoUri ? (
               <Image source={{ uri: photoUri }} style={styles.photo} />
             ) : (
@@ -117,6 +122,7 @@ export default function ProfileSetupScreen() {
             outlineColor={colors.border}
             activeOutlineColor={colors.primary}
             maxLength={30}
+            accessibilityLabel="Display name"
           />
 
           {/* UPI ID Input */}
@@ -134,6 +140,7 @@ export default function ProfileSetupScreen() {
             activeOutlineColor={colors.primary}
             autoCapitalize="none"
             autoCorrect={false}
+            accessibilityLabel="UPI ID, optional"
           />
           {upiError ? (
             <Text style={styles.errorText}>{upiError}</Text>

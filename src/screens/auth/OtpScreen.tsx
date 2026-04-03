@@ -89,7 +89,12 @@ export default function OtpScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
-        <Pressable onPress={() => navigation.goBack()} style={styles.backButton}>
+        <Pressable
+          onPress={() => navigation.goBack()}
+          style={styles.backButton}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
+        >
           <Text style={styles.backText}>{'< Back'}</Text>
         </Pressable>
 
@@ -112,6 +117,7 @@ export default function OtpScreen() {
               maxLength={1}
               selectTextOnFocus
               editable={!isVerifying}
+              accessibilityLabel={`Digit ${index + 1} of ${OTP_LENGTH}`}
             />
           ))}
         </View>
@@ -134,7 +140,11 @@ export default function OtpScreen() {
           {resendTimer > 0 ? (
             <Text style={styles.resendTimer}>Resend code in {resendTimer}s</Text>
           ) : (
-            <Pressable onPress={handleResend}>
+            <Pressable
+              onPress={handleResend}
+              accessibilityRole="button"
+              accessibilityLabel="Resend verification code"
+            >
               <Text style={styles.resendLink}>Resend code</Text>
             </Pressable>
           )}

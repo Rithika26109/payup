@@ -62,6 +62,9 @@ export default function GstScreen({ navigation, route }: Props) {
           style={styles.quickAction}
           onPress={() => applyToAll(18)}
           activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityLabel="Apply 18 percent GST to all items"
+          accessibilityHint="Sets the GST rate to 18 percent for every item"
         >
           <Text style={styles.quickActionText}>Apply 18% to All</Text>
         </TouchableOpacity>
@@ -93,6 +96,9 @@ export default function GstScreen({ navigation, route }: Props) {
                       textStyle={[styles.chipText, isActive && styles.chipTextActive]}
                       selectedColor={isActive ? colors.textInverse : colors.textSecondary}
                       showSelectedOverlay={false}
+                      accessibilityLabel={`${rate} percent GST for ${item.name}`}
+                      accessibilityHint={`Sets GST rate to ${rate} percent for this item`}
+                      accessibilityState={{ selected: isActive }}
                     >
                       {rate}%
                     </Chip>
@@ -127,6 +133,8 @@ export default function GstScreen({ navigation, route }: Props) {
           buttonColor={colors.primary}
           textColor={colors.textInverse}
           icon="arrow-right"
+          accessibilityLabel="Review split"
+          accessibilityHint="Proceeds to review the final split breakdown"
         >
           Review Split
         </Button>

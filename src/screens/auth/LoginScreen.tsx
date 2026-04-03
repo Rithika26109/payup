@@ -80,6 +80,7 @@ export default function LoginScreen() {
             labelStyle={styles.googleButtonLabel}
             icon="google"
             contentStyle={styles.buttonContent}
+            accessibilityLabel="Sign in with Google"
           >
             Sign in with Google
           </Button>
@@ -91,7 +92,7 @@ export default function LoginScreen() {
           </View>
 
           <View style={styles.phoneRow}>
-            <View style={styles.countryCode}>
+            <View style={styles.countryCode} accessibilityLabel="Country code India +91">
               <Text style={styles.countryCodeText}>+91</Text>
             </View>
             <TextInput
@@ -105,6 +106,7 @@ export default function LoginScreen() {
               outlineColor={colors.border}
               activeOutlineColor={colors.primary}
               disabled={isLoadingGoogle || isLoadingPhone}
+              accessibilityLabel="10-digit Indian mobile number"
             />
           </View>
 
