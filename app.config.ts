@@ -29,5 +29,15 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   web: {
     favicon: './assets/icons/favicon.png',
   },
-  plugins: ['expo-secure-store', 'expo-font'],
+  plugins: [
+    'expo-secure-store',
+    'expo-font',
+    [
+      'react-native-google-mobile-ads',
+      {
+        androidAppId: 'ca-app-pub-xxxxxxxx~xxxxxxxx',
+        iosAppId: 'ca-app-pub-xxxxxxxx~xxxxxxxx',
+      },
+    ],
+  ],
 });

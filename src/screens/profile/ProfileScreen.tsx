@@ -4,12 +4,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from 'react-native-paper';
 import { useAuthStore } from '@/stores/authStore';
 import { useGroupStore } from '@/stores/groupStore';
+import { useSubscriptionStore } from '@/stores/subscriptionStore';
 import { signOut } from '@/services/firebase/auth';
 import { colors, spacing } from '@/styles';
+import { useRewardedAd } from '@/components/ads';
 
 export default function ProfileScreen() {
   const { user, reset: resetAuth } = useAuthStore();
   const { reset: resetGroups } = useGroupStore();
+  const { isPremium, grantAdFreeHour } = useSubscriptionStore();
+  const { showRewardedAd, isLoaded: rewardedAdLoaded } = useRewardedAd('ad_free_hour_rewarded');
 
   const handleSignOut = () => {
     Alert.alert('Sign Out', 'Are you sure you want to sign out?', [
@@ -78,6 +82,25 @@ export default function ProfileScreen() {
         >
           Sign Out
         </Button>
+
+        {!isPremium && (
+          <Button
+            mode="contained"
+            icon="play-circle-outline"
+            onPress={() =>
+              showRewardedAd(() => {
+                grantAdFreeHour();
+                Alert.alert('Ads removed!', 'Enjoy ad-free usage for the next hour.');
+              })
+            }
+            disabled={!rewardedAdLoaded}
+            buttonColor={colors.primary}
+            style={styles.rewardedAdButton}
+            accessibilityLabel="Watch ad to remove ads for 1 hour"
+          >
+            Watch Ad — Remove Ads for 1hr
+          </Button>
+        )}
       </View>
     </SafeAreaView>
   );
@@ -151,4 +174,5 @@ const styles = StyleSheet.create({
   infoValue: { fontSize: 16, fontWeight: '600', color: colors.textPrimary },
   footer: { paddingHorizontal: spacing.lg, marginTop: 'auto', paddingBottom: spacing.xl },
   signOutButton: { borderColor: colors.danger, borderRadius: 12 },
+  rewardedAdButton: { borderRadius: 12, marginTop: spacing.sm },
 });

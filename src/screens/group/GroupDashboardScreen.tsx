@@ -13,6 +13,7 @@ import { colors, spacing } from '@/styles';
 import { formatCurrency } from '@/utils/shareUtils';
 import { EmptyState, Skeleton, SkeletonAvatar, SkeletonRow, SwipeableRow } from '@/components/ui';
 import type { Expense } from '@/types';
+import { BannerAdWrapper } from '@/components/ads';
 
 type DashboardNav = NativeStackNavigationProp<GroupStackParamList, 'GroupDashboard'>;
 type DashboardRoute = RouteProp<GroupStackParamList, 'GroupDashboard'>;
@@ -212,6 +213,9 @@ export default function GroupDashboardScreen() {
           </View>
         </View>
       </ScrollView>
+
+      {/* Ad Banner */}
+      <BannerAdWrapper placement="group_dashboard_banner" />
 
       {/* Bottom Action Bar */}
       <View style={styles.actionBar}>

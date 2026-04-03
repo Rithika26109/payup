@@ -12,6 +12,7 @@ import { useSettlementStore } from '@/stores/settlementStore';
 import { openUpiPayment } from '@/services/upi/deeplink';
 import { colors, spacing } from '@/styles';
 import { formatCurrency } from '@/utils/shareUtils';
+import { useInterstitialAd } from '@/components/ads';
 
 type Nav = NativeStackNavigationProp<GroupStackParamList, 'Settle'>;
 type Route = RouteProp<GroupStackParamList, 'Settle'>;
@@ -27,6 +28,7 @@ export default function SettleScreen() {
   const [settleAmount, setSettleAmount] = useState(amount.toFixed(2));
   const [transactionId, setTransactionId] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+  const { showInterstitial } = useInterstitialAd('post_settle_interstitial');
 
   if (!currentGroup || !firebaseUid) return null;
 
@@ -67,6 +69,7 @@ export default function SettleScreen() {
     setIsSaving(false);
 
     if (result) {
+      showInterstitial();
       Alert.alert('Settled!', `Payment of ${formatCurrency(parseFloat(settleAmount))} recorded.`, [
         { text: 'OK', onPress: () => navigation.goBack() },
       ]);

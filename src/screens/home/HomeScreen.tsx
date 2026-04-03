@@ -11,6 +11,7 @@ import type { Group } from '@/types';
 import { colors, spacing, borderRadius } from '@/styles';
 import { formatCurrency } from '@/utils/shareUtils';
 import { EmptyState, SkeletonCard } from '@/components/ui';
+import { BannerAdWrapper } from '@/components/ads';
 
 type HomeNav = NativeStackNavigationProp<GroupStackParamList>;
 
@@ -197,6 +198,9 @@ export default function HomeScreen() {
         ListHeaderComponent={renderHeader}
         ListEmptyComponent={isLoading ? renderLoadingSkeleton : renderEmptyState}
       />
+
+      {/* Ad Banner */}
+      <BannerAdWrapper placement="home_banner" />
 
       {/* FAB */}
       <Pressable

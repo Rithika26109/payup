@@ -7,6 +7,7 @@ import { subscribeToActivity } from '@/services/firebase/firestore';
 import type { ActivityItem } from '@/types';
 import { colors, spacing } from '@/styles';
 import { EmptyState, SkeletonRow } from '@/components/ui';
+import { BannerAdWrapper } from '@/components/ads';
 
 const ACTIVITY_ICONS: Record<string, string> = {
   expense_added: '🧾',
@@ -96,6 +97,8 @@ export default function ActivityFeedScreen() {
           contentContainerStyle={styles.list}
         />
       )}
+      {/* Ad Banner */}
+      <BannerAdWrapper placement="activity_feed_banner" />
     </SafeAreaView>
   );
 }

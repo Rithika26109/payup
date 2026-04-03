@@ -23,6 +23,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { isValidPhoneNumber, hashPhoneNumber } from '@/utils/validators';
 import { findUserByPhoneHash } from '@/services/firebase/firestore';
 import type { User } from '@/types';
+import { useInterstitialAd } from '@/components/ads';
 
 type NavigationProp = NativeStackNavigationProp<GroupStackParamList, 'AddMembers'>;
 type AddMembersRouteProp = RouteProp<GroupStackParamList, 'AddMembers'>;
@@ -45,6 +46,7 @@ export default function AddMembersScreen() {
   const [foundUser, setFoundUser] = useState<User | null>(null);
   const [addedMembers, setAddedMembers] = useState<AddedMember[]>([]);
   const [isAdding, setIsAdding] = useState(false);
+  const { showInterstitial } = useInterstitialAd('post_group_create_interstitial');
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -120,6 +122,7 @@ export default function AddMembersScreen() {
   };
 
   const handleDone = () => {
+    showInterstitial();
     navigation.navigate('GroupDashboard', { groupId });
   };
 

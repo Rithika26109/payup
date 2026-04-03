@@ -11,6 +11,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { splitsToRecord } from '@/utils/splitCalculator';
 import { grandTotal } from '@/utils/gstCalculator';
 import { formatCurrency } from '@/utils/shareUtils';
+import { useInterstitialAd } from '@/components/ads';
 
 type Props = NativeStackScreenProps<GroupStackParamList, 'SplitPreview'>;
 
@@ -19,6 +20,7 @@ export default function SplitPreviewScreen({ navigation, route }: Props) {
   const { draftExpense } = useExpenseStore();
   const currentGroup = useGroupStore((s) => s.currentGroup);
   const firebaseUid = useAuthStore((s) => s.firebaseUid);
+  const { showInterstitial } = useInterstitialAd('post_expense_interstitial');
 
   const memberIds = currentGroup?.memberIds ?? [];
   const members = currentGroup?.members ?? {};
@@ -43,6 +45,7 @@ export default function SplitPreviewScreen({ navigation, route }: Props) {
 
   const handleConfirm = () => {
     // Phase 3c will add Firestore save here
+    showInterstitial();
     navigation.navigate('GroupDashboard', { groupId });
   };
 

@@ -11,6 +11,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { colors, spacing } from '@/styles';
 import { formatCurrency, shareSettlementSummary } from '@/utils/shareUtils';
 import { SkeletonRow } from '@/components/ui';
+import { BannerAdWrapper } from '@/components/ads';
 
 type Nav = NativeStackNavigationProp<GroupStackParamList, 'Balances'>;
 type Route = RouteProp<GroupStackParamList, 'Balances'>;
@@ -136,6 +137,9 @@ export default function BalancesScreen() {
           contentContainerStyle={styles.list}
         />
       )}
+
+      {/* Ad Banner */}
+      <BannerAdWrapper placement="balances_banner" />
 
       {debts.length > 0 && (
         <View style={styles.footer}>
