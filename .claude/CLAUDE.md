@@ -58,7 +58,7 @@ functions/               # Firebase Cloud Functions (separate package.json)
 - Stores: one Zustand store per domain — keep stores small and focused
 - Utils: pure functions, no side effects — must be unit tested
 - Naming: PascalCase for components/screens, camelCase for hooks/utils/stores, UPPER_SNAKE for constants
-- For detailed principles, see @docs/CODING_PRINCIPLES.md
+- For detailed principles, see `docs/CODING_PRINCIPLES.md`
 
 ## Critical Rules
 
@@ -138,6 +138,6 @@ When compacting, always preserve:
 
 - PRD: `docs/SplitSmart_PRD_v4.md`
 - UI Spec: `docs/bill-split-ui-spec.md`
-- Coding Principles: @docs/CODING_PRINCIPLES.md
+- Coding Principles: `docs/CODING_PRINCIPLES.md`
 - Implementation Plan: `docs/IMPLEMENTATION_PLAN.md`
 - Security checklist: PRD Section 7.7

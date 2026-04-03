@@ -8,5 +8,5 @@
     }
   },
   "include": ["**/*.ts", "**/*.tsx", "nativewind-env.d.ts"],
-  "exclude": ["node_modules", "functions", "dist", "__tests__"]
+  "exclude": ["node_modules", "functions", "dist", "__tests__", "src/screens/scan", "src/services/ocr"]
 }

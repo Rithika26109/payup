@@ -53,6 +53,7 @@ export default function ProfileScreen() {
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Account</Text>
 
+        {/* Phase 1: Premium model deferred to second cut
         <View style={styles.infoRow}>
           <Text style={styles.infoLabel}>Plan</Text>
           <Text style={styles.infoValue}>{user?.isPremium ? 'Premium' : 'Free'}</Text>
@@ -64,6 +65,7 @@ export default function ProfileScreen() {
             {user?.scanCount || 0} / {user?.isPremium ? '∞' : '5'}
           </Text>
         </View>
+        */}
       </View>
 
       <View style={styles.footer}>

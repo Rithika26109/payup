@@ -28,8 +28,9 @@ export type GroupStackParamList = {
   Gst: { groupId: string };
   SplitPreview: { groupId: string };
   ExpenseDetail: { groupId: string; expenseId: string };
-  Camera: { groupId: string };
-  ScanResult: { groupId: string };
+  // Phase 1: Bill scanning deferred to second cut
+  // Camera: { groupId: string };
+  // ScanResult: { groupId: string };
   Balances: { groupId: string };
   Settle: { groupId: string; toUid: string; amount: number };
 };

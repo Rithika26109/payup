@@ -141,20 +141,6 @@ export default function AddExpenseScreen({ navigation, route }: Props) {
             accessibilityHint="Optionally add a note or description for this expense"
           />
         </View>
-
-        <View style={styles.actionsRow}>
-          <Button
-            mode="outlined"
-            icon="camera"
-            onPress={() => {}}
-            style={styles.actionButton}
-            textColor={colors.primary}
-            accessibilityLabel="Attach photo of the bill"
-            accessibilityHint="Opens camera or photo library to attach a bill photo"
-          >
-            Attach Photo
-          </Button>
-        </View>
       </ScrollView>
 
       <View style={styles.bottomBar}>
@@ -261,14 +247,7 @@ const styles = StyleSheet.create({
     color: colors.textTertiary,
     marginTop: 2,
   },
-  actionsRow: {
-    flexDirection: 'row',
-    marginBottom: spacing.lg,
-  },
-  actionButton: {
-    borderColor: colors.primary,
-    borderRadius: 8,
-  },
+
   bottomBar: {
     padding: spacing.md,
     paddingBottom: spacing.lg,

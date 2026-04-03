@@ -162,7 +162,9 @@
 
 ## Phase 5: Bill OCR Scanning
 
-**Status:** Complete ✅
+**Status:** Deferred to Second Cut ⏸️
+
+> **[2026-04-03] Decision:** Premium/subscription model and bill scanning features deferred to second cut (post-launch). All code is commented out but preserved in-place for easy re-enablement. Files untouched: `src/screens/scan/`, `src/services/ocr/`, `functions/src/ocr/`, `src/stores/subscriptionStore.ts`. User type fields (`isPremium`, `scanCount`) kept dormant in types and Firestore init.
 
 ### Checklist
 
@@ -248,16 +250,18 @@ Standalone bill splitter accessible from the home screen — no login, groups, o
 
 ## Phase 7: Monetization + Polish
 
-**Status:** Partially Complete (code structure ready, polish items pending)
+**Status:** Partially Complete (code structure ready, polish items pending) — Monetization deferred to second cut ⏸️
 
-### Checklist — Monetization
+### Checklist — Monetization (Deferred)
 
-- [x] `src/stores/subscriptionStore.ts` — premium status, limit tracking (built in Phase 0)
-- [ ] Upgrade prompts at group limit (3) and scan limit (5/month)
-- [ ] Premium screen with pricing (₹99/month, ₹699/year)
-- [ ] Payment integration (RevenueCat or Google Play Billing)
-- [ ] Firestore `isPremium` updated on purchase
-- [ ] Restore purchases working
+> Deferred to second cut along with Phase 5 (scanning). Re-enable when ready for premium launch.
+
+- [x] `src/stores/subscriptionStore.ts` — premium status, limit tracking (built in Phase 0, unused/dormant)
+- [ ] ~~Upgrade prompts at group limit (3) and scan limit (5/month)~~
+- [ ] ~~Premium screen with pricing (₹99/month, ₹699/year)~~
+- [ ] ~~Payment integration (RevenuCat or Google Play Billing)~~
+- [ ] ~~Firestore `isPremium` updated on purchase~~
+- [ ] ~~Restore purchases working~~
 
 ### Checklist — UI Polish
 
@@ -303,12 +307,12 @@ Standalone bill splitter accessible from the home screen — no login, groups, o
 - [ ] Manual test: auth flow (Google + Phone)
 - [ ] Manual test: full expense flow
 - [ ] Manual test: settlement flow
-- [ ] Manual test: OCR flow
+- [ ] ~~Manual test: OCR flow~~ (deferred to second cut)
 - [ ] Manual test: 3+ Android devices
 - [ ] Manual test: poor network conditions
 - [ ] Manual test: UPI with GPay/PhonePe/Paytm
 - [ ] Manual test: groups of 2, 5, 10+
-- [ ] Manual test: free tier limits enforced
+- [ ] ~~Manual test: free tier limits enforced~~ (deferred to second cut)
 
 ### Checklist — Security
 

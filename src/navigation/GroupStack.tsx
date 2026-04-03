@@ -15,8 +15,9 @@ import ItemSplitScreen from '@/screens/expense/ItemSplitScreen';
 import GstScreen from '@/screens/expense/GstScreen';
 import SplitPreviewScreen from '@/screens/expense/SplitPreviewScreen';
 import ExpenseDetailScreen from '@/screens/expense/ExpenseDetailScreen';
-import CameraScreen from '@/screens/scan/CameraScreen';
-import ScanResultScreen from '@/screens/scan/ScanResultScreen';
+// Phase 1: Bill scanning deferred to second cut
+// import CameraScreen from '@/screens/scan/CameraScreen';
+// import ScanResultScreen from '@/screens/scan/ScanResultScreen';
 import BalancesScreen from '@/screens/settlement/BalancesScreen';
 import SettleScreen from '@/screens/settlement/SettleScreen';
 
@@ -79,12 +80,14 @@ export default function GroupStack() {
         component={ExpenseDetailScreen}
         options={{ title: 'Expense' }}
       />
+      {/* Phase 1: Bill scanning deferred to second cut
       <Stack.Screen name="Camera" component={CameraScreen} options={{ headerShown: false }} />
       <Stack.Screen
         name="ScanResult"
         component={ScanResultScreen}
         options={{ title: 'Scan Results' }}
       />
+      */}
       <Stack.Screen name="Balances" component={BalancesScreen} options={{ title: 'Balances' }} />
       <Stack.Screen name="Settle" component={SettleScreen} options={{ title: 'Settle Up' }} />
     </Stack.Navigator>
